@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bhuvansh Kataria — 3rd year CSE student, backend & Python developer, open source contributor to CPython, Angular, MDN and Azure Cosmos DB.">
+<meta name="keywords" content="Bhuvansh Kataria, Python Developer, Open Source Contributor, Backend Developer, CPython, MDN, Angular, Azure Cosmos DB, GitHub, Portfolio">
+<meta name="author" content="Bhuvansh Kataria">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#10121c">
+
+<meta property="og:title" content="Bhuvansh Kataria — Open Source Contributor · Python Developer">
+<meta property="og:description" content="3rd year CSE student contributing to CPython, Angular, MDN and Azure Cosmos DB.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bhuvansh Kataria — Open Source Contributor · Python Developer">
+<meta name="twitter:description" content="3rd year CSE student contributing to CPython, Angular, MDN and Azure Cosmos DB.">
+
+<title>Bhuvansh Kataria — Open Source Contributor · Python Developer · Backend Engineer</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2310121c'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='52' font-weight='700' fill='%23ffb454' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="main.css">
+</head>
+<body data-theme="dark">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===== NAV — styled as editor tabs ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" aria-label="Home">
+      <span class="logo-chip">&gt;_</span>
+      <span class="logo-text">bhuvansh<span class="accent">.dev</span></span>
+    </a>
+
+    <ul class="nav-tabs" role="menubar">
+      <li role="none"><a role="menuitem" href="#about" class="nav-tab"><span class="dot"></span>About</a></li>
+      <li role="none"><a role="menuitem" href="#opensource" class="nav-tab"><span class="dot"></span>OpenSource</a></li>
+      <li role="none"><a role="menuitem" href="#projects" class="nav-tab"><span class="dot"></span><P></P>rojects</a></li>
+      <li role="none"><a role="menuitem" href="#skills" class="nav-tab"><span class="dot"></span>Skills</a></li>
+      <li role="none"><a role="menuitem" href="#education" class="nav-tab"><span class="dot"></span>Education</a></li>
+      <li role="none"><a role="menuitem" href="#contact" class="nav-tab nav-tab-cta"><i class="fa-solid fa-terminal"></i> contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="assets/resume.pdf" class="nav-resume-btn" download aria-label="Download résumé">
+        <i class="fas fa-file-arrow-down"></i><span>Résumé</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <i class="fas fa-sun" id="iconLight"></i><i class="fas fa-moon" id="iconDark"></i>
+      </button>
+      <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <ul>
+    <li role="none"><a role="menuitem" href="#about" class="mob-link">01 · about.py</a></li>
+    <li role="none"><a role="menuitem" href="#opensource" class="mob-link">02 · opensource.py</a></li>
+    <li role="none"><a role="menuitem" href="#projects" class="mob-link">03 · projects.py</a></li>
+    <li role="none"><a role="menuitem" href="#experience" class="mob-link">04 · timeline.log</a></li>
+    <li role="none"><a role="menuitem" href="#skills" class="mob-link">05 · skills.json</a></li>
+    <li role="none"><a role="menuitem" href="#education" class="mob-link">06 · edu.md</a></li>
+    <li role="none"><a role="menuitem" href="#certifications" class="mob-link">07 · certs.md</a></li>
+    <li role="none"><a role="menuitem" href="#contact" class="mob-link">08 · contact.sh</a></li>
+    <li role="none"><a href="assets/resume.pdf" download class="mob-link mob-resume"><i class="fas fa-file-arrow-down"></i> Download résumé</a></li>
+  </ul>
+</div>
+
+<main id="main">
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        <span>Open for internships &amp; open-source collaboration</span>
+        <span class="badge-divider"></span>
+        <span class="badge-location"><i class="fas fa-location-dot"></i> Chandigarh, India</span>
+      </div>
+
+      <p class="hero-greeting reveal mono">// hello_world.py</p>
+
+      <h1 class="hero-name reveal">
+        Bhuvansh<br><span class="accent-grad">Kataria</span>
+      </h1>
+
+      <div class="hero-role reveal mono">
+        <span class="role-prefix">$ whoami &mdash;&gt;</span>
+        <span class="typing-text"></span><span class="type-cursor">|</span>
+      </div>
+
+      <p class="hero-desc reveal">
+        <strong>Full-Stack, Python &amp; AI developer</strong> and active
+        <strong>open source contributor</strong>, pursuing B.E. in Computer Science
+        Engineering at <strong>Chandigarh University</strong>. I ship real code into
+        <strong>CPython</strong>, <strong>Python Typing</strong>, <strong>Angular</strong>,
+        <strong>MDN Web Docs</strong> and <strong>Azure Cosmos DB</strong> — and lead the
+        <strong>Punjabi (Gurmukhi) translation</strong> of the official Python docs.
+      </p>
+
+      <div class="hero-tech reveal" aria-label="Technologies">
+        <span>Python</span><span>Flask</span><span>FastAPI</span><span>AI</span>
+        <span>JavaScript</span><span>TypeScript</span><span>React</span><span>Angular</span>
+        <span>SQL</span><span>Git</span><span>Linux</span><span>Docker</span><span>Azure</span>
+      </div>
+
+      <div class="hero-btns reveal">
+        <a href="#projects" class="btn btn-primary magnetic"><i class="fas fa-rocket"></i> Featured Projects</a>
+        <a href="#opensource" class="btn btn-outline magnetic"><i class="fas fa-code-pull-request"></i> Open Source</a>
+        <a href="#contact" class="btn btn-ghost magnetic"><i class="fas fa-paper-plane"></i> Contact</a>
+      </div>
+
+      <div class="hero-social reveal">
+        <a href="https://github.com/BHUVANSH855" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://leetcode.com/u/Bhuvansh_/" target="_blank" rel="noopener" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+        <a href="https://www.hackerrank.com/profile/BHUVANSH_11351" target="_blank" rel="noopener" aria-label="HackerRank"><i class="fab fa-hackerrank"></i></a>
+        <a href="mailto:bhuvanshkataria@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: live terminal window -->
+    <div class="hero-right reveal">
+      <div class="terminal-window" id="terminalWindow">
+        <div class="term-titlebar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <span class="term-title mono">bhuvansh@dev — zsh</span>
+          <i class="fas fa-terminal term-icon"></i>
+        </div>
+        <div class="term-body mono" id="termBody">
+          <p><span class="term-prompt">bhuvansh@dev</span><span class="term-path">~/portfolio</span><span class="term-dollar">$</span> git log --stat --author="Bhuvansh"</p>
+          <p class="term-out">commit 8f2a91c <span class="term-tag">(HEAD -&gt; main, origin/main)</span></p>
+          <p class="term-out">Author: Bhuvansh Kataria &lt;bhuvanshkataria@gmail.com&gt;</p>
+          <p class="term-out">Status: <span class="term-ok">open for internships</span></p>
+          <p class="term-blank"></p>
+          <p><span class="term-prompt">bhuvansh@dev</span><span class="term-path">~/portfolio</span><span class="term-dollar">$</span> cat stats.json</p>
+          <div class="term-stats" id="termStats">
+            <div class="term-stat"><span class="stat-num" data-count="1888">0</span><span class="stat-label">contributions</span></div>
+            <div class="term-stat"><span class="stat-num" data-count="25">0</span>+<span class="stat-label">merged PRs</span></div>
+            <div class="term-stat"><span class="stat-num" data-count="120">0</span>+<span class="stat-label">repositories</span></div>
+            <div class="term-stat"><span class="stat-num" data-count="8">0</span>+<span class="stat-label">organizations</span></div>
+          </div>
+          <p class="term-blank"></p>
+          <p><span class="term-prompt">bhuvansh@dev</span><span class="term-path">~/portfolio</span><span class="term-dollar">$</span> <span class="term-cursor-blink">▍</span></p>
+        </div>
+      </div>
+
+      <div class="focus-card">
+        <h4 class="mono"><i class="fas fa-satellite-dish"></i> Currently focused on</h4>
+        <ul>
+          <li><i class="fas fa-check"></i> IssueScout — flagship AI project</li>
+          <li><i class="fas fa-check"></i> CPython &amp; Python Typing</li>
+          <li><i class="fas fa-check"></i> Punjabi translation of Python docs</li>
+          <li><i class="fas fa-check"></i> AI &amp; developer tooling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORG STRIP marquee -->
+  <div class="org-marquee reveal" aria-label="Organizations contributed to">
+    <div class="marquee-track">
+      <span><i class="fab fa-python"></i> CPython</span>
+      <span><i class="fas fa-code"></i> Python Typing</span>
+      <span><i class="fab fa-angular"></i> Angular</span>
+      <span><i class="fab fa-angular"></i> Angular Components</span>
+      <span><i class="fab fa-firefox-browser"></i> MDN Web Docs</span>
+      <span><i class="fab fa-microsoft"></i> Azure Cosmos DB</span>
+      <span><i class="fab fa-github"></i> AnthropicBots</span>
+      <span><i class="fab fa-python"></i> CPython</span>
+      <span><i class="fas fa-code"></i> Python Typing</span>
+      <span><i class="fab fa-angular"></i> Angular</span>
+      <span><i class="fab fa-angular"></i> Angular Components</span>
+      <span><i class="fab fa-firefox-browser"></i> MDN Web Docs</span>
+      <span><i class="fab fa-microsoft"></i> Azure Cosmos DB</span>
+      <span><i class="fab fa-github"></i> AnthropicBots</span>
+    </div>
+  </div>
+
+  <a href="#about" class="hero-scroll" aria-label="Scroll to about section">
+    <span class="mono">scroll</span>
+    <div class="scroll-track"><div class="scroll-dot"></div></div>
+  </a>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 01_about.py</p>
+    <h2 class="sec-heading reveal">Building software with <span class="accent-grad">purpose.</span></h2>
+
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <p>I'm <strong>Bhuvansh Kataria</strong>, a third-year Computer Science Engineering
+          student at <strong>Chandigarh University</strong>, specializing in
+          <strong>Python</strong>, <strong>backend engineering</strong>,
+          <strong>full-stack development</strong> and <strong>AI</strong>.</p>
+        <p>I build production-ready applications while contributing to open source
+          software used by developers worldwide — including <strong>CPython</strong>,
+          <strong>Python Typing</strong>, <strong>Angular</strong>,
+          <strong>Angular Components</strong>, <strong>MDN Web Docs</strong> and
+          <strong>Azure Cosmos DB</strong>.</p>
+        <p>Beyond code, I coordinate the <strong>Punjabi (Gurmukhi) translation</strong>
+          of Python's official documentation, serve as a <strong>Core Member of
+          AnthropicBots</strong>, and mentor contributors as a <strong>Project Admin
+          in Social Summer of Code (SSoC)</strong>.</p>
+        <p>My goal: reliable, scalable software that solves real problems — while
+          continuously learning from the engineers and communities I work alongside.</p>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <i class="fas fa-code-branch"></i>
+            <h4>Open Source Engineering</h4>
+            <p>Features, fixes, docs &amp; tooling for production-grade projects.</p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-server"></i>
+            <h4>Backend Development</h4>
+            <p>Scalable APIs, automation and AI systems in modern Python.</p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-globe"></i>
+            <h4>Community Leadership</h4>
+            <p>Core Member, AnthropicBots · Translation coordinator · SSoC admin.</p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-lightbulb"></i>
+            <h4>Continuous Learning</h4>
+            <p>Growing through code review, collaboration &amp; shipped projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+        <div class="fact-card">
+          <h3 class="mono">quick_facts.json</h3>
+          <div class="fact-item"><i class="fas fa-user-graduate"></i><span>3rd Year, B.E. CSE</span></div>
+          <div class="fact-item"><i class="fas fa-university"></i><span>Chandigarh University</span></div>
+          <div class="fact-item"><i class="fas fa-location-dot"></i><span>Chandigarh, India</span></div>
+          <div class="fact-item"><i class="fab fa-github"></i><span>1888+ GitHub contributions</span></div>
+          <div class="fact-item"><i class="fas fa-code-branch"></i><span>25+ merged pull requests</span></div>
+          <div class="fact-item"><i class="fas fa-diagram-project"></i><span>120+ public repositories</span></div>
+        </div>
+
+        <div class="uses-card">
+          <h4 class="mono"><i class="fas fa-laptop-code"></i> dev_setup.env</h4>
+          <div class="uses-grid">
+            <div class="use-item"><span class="use-label mono">editor</span><span>VS Code</span></div>
+            <div class="use-item"><span class="use-label mono">os</span><span>Windows + WSL (Ubuntu)</span></div>
+            <div class="use-item"><span class="use-label mono">language</span><span>Python</span></div>
+            <div class="use-item"><span class="use-label mono">backend</span><span>Flask · FastAPI</span></div>
+            <div class="use-item"><span class="use-label mono">frontend</span><span>HTML · CSS · JS · React</span></div>
+            <div class="use-item"><span class="use-label mono">vcs</span><span>Git · GitHub</span></div>
+            <div class="use-item"><span class="use-label mono">database</span><span>MySQL · SQLite</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPEN SOURCE ===== -->
+<section id="opensource" class="section-pad alt-bg">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 02_opensource.py</p>
+    <h2 class="sec-heading reveal">Engineering through <span class="accent-grad">open source.</span></h2>
+    <p class="sec-sub reveal">Production-grade contributions to globally used languages,
+      frameworks, developer documentation, cloud SDKs and open source communities.</p>
+
+    <div class="stat-strip reveal">
+      <div class="stat-block"><span class="stat-num" data-count="1888">0</span>+<span>GitHub contributions</span></div>
+      <div class="stat-block"><span class="stat-num" data-count="26">0</span>+<span>Merged pull requests</span></div>
+      <div class="stat-block"><span class="stat-num" data-count="120">0</span>+<span>Repositories</span></div>
+      <div class="stat-block"><span class="stat-num" data-count="8">0</span>+<span>Organizations</span></div>
+    </div>
+
+    <div class="org-grid reveal">
+      <div class="org-card tilt">
+        <div class="org-icon"><i class="fab fa-python"></i></div>
+        <h4>Python</h4>
+        <p>CPython · Python Typing · Devguide · mypy · doc translation</p>
+        <div class="org-links">
+          <a href="https://github.com/python/cpython" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> CPython
+          </a>
+          <a href="https://github.com/python/typing" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> Typing
+          </a>
+          <a href="https://github.com/python/mypy" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> mypy
+          </a>
+        </div>
+      </div>
+      <div class="org-card tilt">
+        <div class="org-icon"><i class="fab fa-angular"></i></div>
+        <h4>Angular</h4>
+        <p>angular/angular · angular/components · angular/dev-infra</p>
+        <div class="org-links">
+          <a href="https://github.com/angular/angular" target="_blank" rel="noopener"><i class="fab fa-github"></i> Angular</a>
+          <a href="https://github.com/angular/components" target="_blank" rel="noopener"><i class="fab fa-github"></i> Components</a>
+        </div>
+      </div>
+      <div class="org-card tilt">
+        <div class="org-icon"><i class="fab fa-microsoft"></i></div>
+        <h4>Microsoft</h4>
+        <p>Azure Cosmos DB &amp; Cosmos DB Agent Kit — cloud database SDK improvements</p>
+        <div class="org-links">
+          <a href="https://github.com/Azure/azure-sdk-for-python" target="_blank" rel="noopener"><i class="fab fa-github"></i> Azure SDK</a>
+        </div>
+      </div>
+      <div class="org-card tilt">
+        <div class="org-icon"><i class="fas fa-globe"></i></div>
+        <h4>Mozilla</h4>
+        <p>MDN Web Docs — improving documentation quality for the global web community</p>
+        <div class="org-links">
+          <a href="https://github.com/mdn/content" target="_blank" rel="noopener"><i class="fab fa-github"></i> mdn/content</a>
+        </div>
+      </div>
+      <div class="org-card tilt">
+        <div class="org-icon"><i class="fab fa-github"></i></div>
+        <h4>AnthropicBots</h4>
+        <p>Core Member — AI developer tooling &amp; maintainer of IssueScout</p>
+        <div class="org-links">
+          <a href="https://github.com/AnthropicBots" target="_blank" rel="noopener"><i class="fab fa-github"></i> Organization</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAM CARDS -->
+    <div class="os-grid reveal">
+      <div class="os-card">
+        <div class="os-head">
+          <span class="os-rank gold">🥇 Rank #18</span>
+          <span class="mono">2026</span>
+        </div>
+        <h3>ECWoC'26</h3>
+        <p class="os-fullname">Elite Coders Winter of Code 2026</p>
+        <p>Competed among hundreds of contributors globally, finishing in the Top 20 —
+          feature enhancements, bug fixes and code quality improvements across multiple
+          real-world repositories.</p>
+        <ul class="os-list">
+          <li><i class="fas fa-code-pull-request"></i> Multiple PRs merged into production</li>
+          <li><i class="fas fa-bug"></i> Bug fixes and feature enhancements</li>
+          <li><i class="fas fa-users"></i> Collaborative code review participation</li>
+        </ul>
+        <div class="chip-row"><span>Git</span><span>GitHub</span><span>Code Review</span></div>
+      </div>
+      <div class="os-card">
+        <div class="os-head">
+          <span class="os-rank silver">🥈 Rank #20</span>
+          <span class="mono">2026</span>
+        </div>
+        <h3>OSCG'26</h3>
+        <p class="os-fullname">Open Source Connect Global 2026</p>
+        <p>Rank #18 through consistent, high-impact contributions — improving code
+          maintainability, resolving issues and collaborating with maintainers.</p>
+        <ul class="os-list">
+          <li><i class="fas fa-check-circle"></i> Issues identified and resolved</li>
+          <li><i class="fas fa-wrench"></i> Code refactoring for maintainability</li>
+          <li><i class="fas fa-handshake"></i> Mentorship discussions &amp; reviews</li>
+        </ul>
+        <div class="chip-row"><span>Python</span><span>Debugging</span><span>Docs</span></div>
+      </div>
+    </div>
+
+    <div class="banner-row reveal">
+      <div class="ssoc-banner">
+        <span class="ssoc-badge">Project Admin</span>
+        <div><strong>Social Summer of Code 2026</strong><span class="mono">Mentoring contributors · Managing open source projects</span></div>
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <div class="ssoc-banner">
+        <span class="ssoc-badge">Coordinator</span>
+        <div><strong>Python Documentation Translation</strong><span class="mono">Punjabi (Gurmukhi) Coordinator · Official Python localization</span></div>
+        <i class="fab fa-python"></i>
+      </div>
+    </div>
+
+    <div class="os-strip reveal">
+      <div class="os-strip-left">
+        <i class="fab fa-github"></i>
+        <div><strong>GitHub highlights</strong><span class="mono">1888+ contributions · 25+ merged PRs · 120+ repositories · 8+ organizations</span></div>
+      </div>
+      <a href="https://github.com/BHUVANSH855" target="_blank" rel="noopener" class="btn btn-primary magnetic">Visit GitHub <i class="fab fa-github"></i></a>
+    </div>
+
+    <div class="featured-heading reveal">
+      <p class="mono">// selected_contributions.diff</p>
+      <h3>Selected engineering contributions</h3>
+    </div>
+
+    <div class="featured-grid reveal">
+
+      <!-- CPython -->
+      <a href="https://github.com/python/cpython/pull/152220" target="_blank" rel="noopener noreferrer" class="featured-card featured-link tilt">
+        <div class="featured-top">
+          <span class="featured-org">🐍 CPython</span>
+          <span class="status status-merged">merged</span>
+        </div>
+        <h4>Fix documentation &amp; Sphinx issues</h4>
+        <p>Improved official CPython documentation — fixed Sphinx warnings, broken cross-references, and structure quality.</p>
+        <div class="chip-row">
+          <span>Python</span>
+          <span>Docs</span>
+          <span>Sphinx</span>
+        </div>
+        <div class="featured-footer">
+          <span>View Pull Request</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    
+      <!-- Angular -->
+      <a href="https://github.com/angular/angular/pull/69436" target="_blank" rel="noopener noreferrer" class="featured-card featured-link tilt">
+        <div class="featured-top">
+          <span class="featured-org">🅰 Angular</span>
+          <span class="status status-merged">merged</span>
+        </div>
+        <h4>Angular framework contributions</h4>
+        <p>Feature improvements, bug fixes and documentation updates across Angular, angular/components and angular/dev-infra.</p>
+        <div class="chip-row">
+          <span>TypeScript</span>
+          <span>Angular</span>
+          <span>Docs</span>
+        </div>
+        <div class="featured-footer">
+          <span>View Pull Request</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    
+      <!-- Azure -->
+      <a href="https://github.com/AzureCosmosDB/cosmosdb-agent-kit/pull/206" target="_blank" rel="noopener noreferrer" class="featured-card featured-link tilt">
+        <div class="featured-top">
+          <span class="featured-org">☁ Azure Cosmos DB</span>
+          <span class="status status-active">active</span>
+        </div>
+        <h4>Cosmos DB Agent Kit</h4>
+        <p>Contributed rules, documentation improvements and SDK enhancements used by AI developers on Azure.</p>
+        <div class="chip-row">
+          <span>Python</span>
+          <span>Azure</span>
+          <span>SDK</span>
+        </div>
+        <div class="featured-footer">
+          <span>View Pull Request</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    
+      <!-- MDN -->
+      <a href="https://github.com/mdn/content/pull/44573" target="_blank" rel="noopener noreferrer" class="featured-card featured-link tilt">
+        <div class="featured-top">
+          <span class="featured-org">🌐 MDN</span>
+          <span class="status status-merged">merged</span>
+        </div>
+        <h4>Web documentation improvements</h4>
+        <p>Improved accuracy and developer experience across MDN Web Docs — the reference every web developer uses.</p>
+        <div class="chip-row">
+          <span>HTML</span>
+          <span>Docs</span>
+          <span>Web Standards</span>
+        </div>
+        <div class="featured-footer">
+          <span>View Pull Request</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    
+      <!-- Python Typing -->
+      <a href="https://github.com/python/typing/pull/2288" target="_blank" rel="noopener noreferrer" class="featured-card featured-link tilt">
+        <div class="featured-top">
+          <span class="featured-org">🐍 Python Typing</span>
+          <span class="status status-merged">merged</span>
+        </div>
+        <h4>Type system documentation fixes</h4>
+        <p>Fixes and improvements to Python's type system documentation and the typing_extensions ecosystem.</p>
+        <div class="chip-row">
+          <span>Python</span>
+          <span>Typing</span>
+          <span>mypy</span>
+        </div>
+        <div class="featured-footer">
+          <span>View Pull Request</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    
+      <!-- IssueScout -->
+      <a href="https://github.com/AnthropicBots/IssueScout" target="_blank" rel="noopener noreferrer" class="featured-card featured-link tilt">
+        <div class="featured-top">
+          <span class="featured-org">🤖 IssueScout</span>
+          <span class="status status-creator">creator</span>
+        </div>
+        <h4>IssueScout</h4>
+        <p>AI-powered open source issue discovery platform — surfaces beginner-friendly, high-impact GitHub issues across organizations.</p>
+        <div class="chip-row">
+          <span>Python</span>
+          <span>FastAPI</span>
+          <span>React</span>
+          <span>AI</span>
+        </div>
+        <div class="featured-footer">
+          <span>View Repository</span>
+          <i class="fas fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="section-pad">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 03_projects.py</p>
+    <h2 class="sec-heading reveal">
+      Featured <span class="accent-grad">Projects.</span>
+    </h2>
+    <p class="sec-sub reveal">
+      Production-ready applications, AI tools and open-source projects I've built.
+    </p>
+
+    <div class="projects-cards reveal">
+
+      <!-- 01 IssueScout -->
+      <a href="https://github.com/AnthropicBots/IssueScout"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="proj-card featured-link tilt">
+
+        <div class="proj-screenshot">
+          <div class="screenshot-placeholder">
+            <i class="fas fa-robot"></i>
+            <span>IssueScout</span>
+          </div>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="mono">01</span>
+            <span class="status status-active">active</span>
+          </div>
+
+          <h3>IssueScout</h3>
+
+          <p>
+            AI-powered GitHub issue discovery platform that surfaces beginner-friendly,
+            high-impact open source issues across organizations.
+          </p>
+
+          <div class="chip-row">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>React</span>
+            <span>AI</span>
+          </div>
+
+          <div class="featured-footer">
+            <span>View Repository</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02 Python Docs -->
+      <a href="https://github.com/python/python-docs-pa"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="proj-card featured-link tilt">
+
+        <div class="proj-screenshot">
+          <div class="screenshot-placeholder">
+            <i class="fab fa-python"></i>
+            <span>Python Documentation</span>
+          </div>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="mono">02</span>
+            <span class="status status-active">ongoing</span>
+          </div>
+
+          <h3>Python Docs Translation</h3>
+
+          <p>
+            Punjabi (Gurmukhi) localization of Python's official documentation as part
+            of the Python Documentation Translation project.
+          </p>
+
+          <div class="chip-row">
+            <span>Python</span>
+            <span>Docs</span>
+            <span>Localization</span>
+          </div>
+
+          <div class="featured-footer">
+            <span>View Repository</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 03 Banking -->
+      <a href="https://github.com/BHUVANSH855/BANKING-MANAGEMENT-SYSTEM"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="proj-card featured-link tilt">
+
+        <div class="proj-screenshot">
+          <div class="screenshot-placeholder">
+            <i class="fas fa-landmark"></i>
+            <span>Banking Management System</span>
+          </div>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="mono">03</span>
+            <span class="status status-merged">completed</span>
+          </div>
+
+          <h3>Banking Management System</h3>
+
+          <p>
+            Secure banking application featuring authentication, account management,
+            transactions, PDF exports and an admin dashboard.
+          </p>
+
+          <div class="chip-row">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>SQLite</span>
+            <span>HTML</span>
+          </div>
+
+          <div class="featured-footer">
+            <span>View Repository</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 04 Grammar Checker -->
+      <a href="https://github.com/BHUVANSH855/english-grammar-checker"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="proj-card featured-link tilt">
+
+        <div class="proj-screenshot">
+          <div class="screenshot-placeholder">
+            <i class="fas fa-spell-check"></i>
+            <span>Grammar Checker</span>
+          </div>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="mono">04</span>
+            <span class="status status-merged">completed</span>
+          </div>
+
+          <h3>English Grammar Checker</h3>
+
+          <p>
+            NLP-powered grammar correction tool that detects writing mistakes and
+            suggests sentence-level improvements.
+          </p>
+
+          <div class="chip-row">
+            <span>Python</span>
+            <span>NLP</span>
+            <span>Text Processing</span>
+          </div>
+
+          <div class="featured-footer">
+            <span>View Repository</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 05 Attendance -->
+      <a href="https://github.com/BHUVANSH855/ai-attendance-insights-snowflake"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="proj-card featured-link tilt">
+
+        <div class="proj-screenshot">
+          <div class="screenshot-placeholder">
+            <i class="fas fa-chart-line"></i>
+            <span>Attendance Insights</span>
+          </div>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="mono">05</span>
+            <span class="status status-merged">completed</span>
+          </div>
+
+          <h3>AI Attendance Insights</h3>
+
+          <p>
+            AI-powered attendance analytics built with Snowflake Cortex AI for trends,
+            performance insights and anomaly detection.
+          </p>
+
+          <div class="chip-row">
+            <span>Snowflake</span>
+            <span>SQL</span>
+            <span>Python</span>
+            <span>AI</span>
+          </div>
+
+          <div class="featured-footer">
+            <span>View Repository</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 06 Coming Soon -->
+      <article class="proj-card tilt">
+
+        <div class="proj-screenshot">
+          <div class="screenshot-placeholder">
+            <i class="fas fa-rocket"></i>
+            <span>Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="mono">06</span>
+            <span class="status status-active">next</span>
+          </div>
+
+          <h3>Next Project</h3>
+
+          <p>
+            Currently building another open-source application.
+            Stay tuned for the next release.
+          </p>
+
+          <div class="chip-row">
+            <span>Open Source</span>
+            <span>AI</span>
+            <span>Coming Soon</span>
+          </div>
+
+          <div class="featured-footer">
+            <span>Coming Soon</span>
+            <i class="fas fa-rocket"></i>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="projects-footer reveal">
+      <a href="https://github.com/BHUVANSH855"
+         target="_blank"
+         rel="noopener"
+         class="btn btn-outline magnetic">
+        Explore all GitHub repositories
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE / TIMELINE ===== -->
+<section id="experience" class="section-pad alt-bg">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 04_timeline.log</p>
+    <h2 class="sec-heading reveal">My <span class="accent-grad">timeline.</span></h2>
+
+    <div class="timeline reveal">
+      <div class="tl-row">
+        <div class="tl-meta"><span class="mono">2026</span><div class="tl-dot active"></div></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Project Admin — SSoC'26</h3><span class="status status-active">active</span></div>
+          <p>Serving as Project Admin for Social Summer of Code 2026 — mentoring
+            contributors, reviewing pull requests, managing project direction.</p>
+          <div class="chip-row"><span>Mentoring</span><span>Code Review</span><span>Project Mgmt</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-meta"><span class="mono">2026</span><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Open Source Contributor</h3><span class="tag">ECWoC'26 · OSCG'26</span></div>
+          <p>Rank #20 in ECWoC'26 and Rank #18 in OSCG'26 through consistent, impactful
+            contributions across multiple production repositories.</p>
+          <div class="chip-row"><span>Git</span><span>GitHub</span><span>Debugging</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-meta"><span class="mono">Dec 2025</span><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Technology Job Simulation</h3><span class="tag">Deloitte · Forage</span></div>
+          <p>Completed a virtual internship simulating real-world software development
+            tasks — technical decision-making and problem-solving in professional scenarios.</p>
+          <div class="chip-row"><span>Software Dev</span><span>Problem Solving</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-meta"><span class="mono">2024 –</span><div class="tl-dot active"></div></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Open Source Contributor (Multi-Org)</h3><span class="status status-active">ongoing</span></div>
+          <p>Contributing to CPython, Angular, Azure Cosmos DB, MDN, Python Typing, mypy
+            and Python documentation translation since joining university. 1888+ total
+            contributions across 120+ repositories.</p>
+          <div class="chip-row"><span>Python</span><span>TypeScript</span><span>Localization</span></div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-meta"><span class="mono">Ongoing</span><div class="tl-dot active"></div></div>
+        <div class="tl-card">
+          <div class="tl-top"><h3>Competitive Programmer</h3><span class="status status-active">active</span></div>
+          <p>Regular practice on LeetCode and Codeforces focused on DSA and
+            algorithm-heavy problems — building toward product-company interviews.</p>
+          <div class="chip-row"><span>DSA</span><span>C++</span><span>Python</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="section-pad">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 05_skills.json</p>
+    <h2 class="sec-heading reveal">Tech <span class="accent-grad">stack.</span></h2>
+    <p class="sec-sub reveal">Tools and technologies I work with, ordered by proficiency.</p>
+
+    <div class="skills-cats reveal">
+      <div class="skill-cat">
+        <h4 class="mono">"languages"</h4>
+        <div class="skill-pills">
+          <span class="pill strong">Python</span><span class="pill strong">C++</span>
+          <span class="pill strong">C</span><span class="pill">JavaScript</span>
+          <span class="pill">SQL</span><span class="pill">PHP</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4 class="mono">"backend_web"</h4>
+        <div class="skill-pills">
+          <span class="pill strong">Flask</span><span class="pill strong">REST APIs</span>
+          <span class="pill strong">HTML5</span><span class="pill strong">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4 class="mono">"databases"</h4>
+        <div class="skill-pills">
+          <span class="pill strong">MySQL</span><span class="pill strong">SQLite</span>
+          <span class="pill">Snowflake</span><span class="pill">Azure Cosmos DB</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4 class="mono">"core_cs"</h4>
+        <div class="skill-pills">
+          <span class="pill strong">DSA</span><span class="pill strong">OOP</span>
+          <span class="pill strong">DBMS</span><span class="pill">OS</span><span class="pill">Networks</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4 class="mono">"tools"</h4>
+        <div class="skill-pills">
+          <span class="pill strong">Git</span><span class="pill strong">GitHub</span>
+          <span class="pill strong">Linux</span><span class="pill">VS Code</span>
+          <span class="pill">WSL</span><span class="pill">Render</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4 class="mono">"open_source"</h4>
+        <div class="skill-pills">
+          <span class="pill strong">Code Review</span><span class="pill strong">Documentation</span>
+          <span class="pill strong">Localization</span><span class="pill">Sphinx</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-bars reveal">
+      <h4 class="mono bars-label">proficiency_overview</h4>
+      <div class="bar-item"><div class="bar-meta"><span>Python</span><span class="mono">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>MySQL / SQL</span><span class="mono">85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>Data Structures &amp; Algorithms</span><span class="mono">82%</span></div><div class="bar-track"><div class="bar-fill" data-w="82"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>JavaScript</span><span class="mono">78%</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>C / C++</span><span class="mono">76%</span></div><div class="bar-track"><div class="bar-fill" data-w="76"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>Flask / Backend</span><span class="mono">80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" class="section-pad alt-bg">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 06_edu.md</p>
+    <h2 class="sec-heading reveal">Academic <span class="accent-grad">background.</span></h2>
+
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-icon-box"><i class="fas fa-university"></i></div>
+        <div class="edu-main">
+          <span class="mono">2024 – 2028</span>
+          <h3>B.E. Computer Science &amp; Engineering</h3>
+          <p class="edu-inst">Chandigarh University, Punjab, India</p>
+          <p class="edu-note">CGPA: 7.0 (ongoing) · 3rd year · Backend systems, algorithms &amp; software engineering</p>
+        </div>
+        <span class="status status-active">enrolled</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon-box"><i class="fas fa-school"></i></div>
+        <div class="edu-main">
+          <span class="mono">2022 – 2024</span>
+          <h3>Senior Secondary — PCM (Class XII)</h3>
+          <p class="edu-inst">DAV Centenary Public School, Tohana, Haryana (CBSE)</p>
+          <p class="edu-note">Physics, Chemistry, Mathematics · 70%</p>
+        </div>
+        <span class="status status-merged">completed</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon-box"><i class="fas fa-book"></i></div>
+        <div class="edu-main">
+          <span class="mono">Class X</span>
+          <h3>Secondary School (Class X)</h3>
+          <p class="edu-inst">DAV Centenary Public School, Tohana, Haryana (CBSE)</p>
+          <p class="edu-note">85%</p>
+        </div>
+        <span class="status status-merged">completed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CERTIFICATIONS ===== -->
+<section id="certifications" class="section-pad">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 07_certs.md</p>
+
+    <h2 class="sec-heading reveal">
+      Credentials &amp; <span class="accent-grad">Achievements.</span>
+    </h2>
+
+    <p class="sec-sub reveal">
+      Professional certifications, academic credentials and open-source program achievements.
+    </p>
+
+    <div class="certs-grid reveal">
+
+      <!-- IBM -->
+      <div class="cert-card">
+        <div class="cert-logo">IBM</div>
+        <div class="cert-body">
+          <h4>Python for Data Science</h4>
+          <p>IBM · Coursera</p>
+          <span class="mono">Sep 2024</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/PYTHON_FOR_DATA_SCIENCE.pdf"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- University of Michigan -->
+      <div class="cert-card">
+        <div class="cert-logo">UM</div>
+        <div class="cert-body">
+          <h4>Using Databases with Python</h4>
+          <p>University of Michigan · Coursera</p>
+          <span class="mono">Sep 2025</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/USING_DATABSE_WITH_PYTHON.pdf"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- HackerRank -->
+      <div class="cert-card">
+        <div class="cert-logo">HR</div>
+        <div class="cert-body">
+          <h4>Software Engineer Intern</h4>
+          <p>HackerRank</p>
+          <span class="mono">Dec 2025</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/HACKERRANK.pdf"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- Deloitte -->
+      <div class="cert-card">
+        <div class="cert-logo">DEL</div>
+        <div class="cert-body">
+          <h4>Technology Job Simulation</h4>
+          <p>Deloitte · Forage</p>
+          <span class="mono">Dec 2025</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/DELOITTE.pdf"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- Python Data Analytics -->
+      <div class="cert-card">
+        <div class="cert-logo">IBM</div>
+        <div class="cert-body">
+          <h4>Python Data Analytics</h4>
+          <p>IBM · Coursera</p>
+          <span class="mono">2025</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/PYTHON_DATA_ANALYTICS.pdf"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- ECWoC -->
+      <div class="cert-card">
+        <div class="cert-logo">EC</div>
+        <div class="cert-body">
+          <h4>Elite Coders Winter of Code '26</h4>
+          <p>Open Source Program</p>
+          <span class="mono">2026</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/ECWoC'26.jpeg"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- OSCG -->
+      <div class="cert-card">
+        <div class="cert-logo">OS</div>
+        <div class="cert-body">
+          <h4>Open Source Connect Global '26</h4>
+          <p>Open Source Program</p>
+          <span class="mono">2026</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/OSCG'26.jpeg"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- Chandigarh University -->
+      <div class="cert-card">
+        <div class="cert-logo">CU</div>
+        <div class="cert-body">
+          <h4>Academic Excellence</h4>
+          <p>Chandigarh University</p>
+          <span class="mono">Academic Credential</span>
+        </div>
+        <button
+          class="cert-btn"
+          data-cert="images/certificates/CU.png"
+          aria-label="View certificate">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+
+      <!-- Placeholder -->
+      <div class="cert-card cert-placeholder">
+        <div class="cert-logo">
+          <i class="fas fa-plus"></i>
+        </div>
+
+        <div class="cert-body">
+          <h4>More Certifications Coming Soon</h4>
+          <p>Microsoft · Google · Meta · LinkedIn Learning</p>
+          <span class="mono">Updating regularly</span>
+        </div>
+
+        <button class="cert-btn" disabled aria-label="Coming soon">
+          <i class="fas fa-clock"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cert-issuers reveal">
+      <span class="mono">certified_by:</span>
+
+      <div class="issuer-logos">
+        <span>IBM</span>
+        <span>University of Michigan</span>
+        <span>Coursera</span>
+        <span>HackerRank</span>
+        <span>Deloitte</span>
+        <span>Forage</span>
+        <span>Chandigarh University</span>
+        <span>ECWoC</span>
+        <span>OSCG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section-pad alt-bg">
+  <div class="container">
+    <p class="sec-eyebrow reveal mono">// 08_contact.sh</p>
+
+    <div class="contact-wrap">
+      <div class="contact-left reveal">
+        <h2 class="sec-heading">Let's build<br>something <span class="accent-grad">great.</span></h2>
+        <p>Open to internships, collaborations and open source work. Drop a message
+          or reach out through any channel below.</p>
+
+        <a href="mailto:bhuvanshkataria@gmail.com" class="email-cta magnetic">
+          <i class="fas fa-envelope"></i> bhuvanshkataria@gmail.com
+        </a>
+
+        <div class="contact-links">
+          <a href="https://github.com/BHUVANSH855" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://leetcode.com/u/Bhuvansh_/" target="_blank" rel="noopener"><i class="fas fa-code"></i> LeetCode</a>
+          <a href="https://www.hackerrank.com/profile/BHUVANSH_11351" target="_blank" rel="noopener"><i class="fab fa-hackerrank"></i> HackerRank</a>
+        </div>
+
+        <div class="availability-note">
+          <span class="badge-dot"></span> Available for internship opportunities
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label class="mono" for="cf-name">name</label>
+          <input id="cf-name" name="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label class="mono" for="cf-email">email</label>
+          <input id="cf-email" name="email" type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="field">
+          <label class="mono" for="cf-subject">subject</label>
+          <input id="cf-subject" name="subject" type="text" placeholder="Internship · Collaboration · Open Source">
+        </div>
+        <div class="field">
+          <label class="mono" for="cf-message">message</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-btn magnetic">Send message <i class="fas fa-paper-plane"></i></button>
+        <p class="form-note mono" id="formNote">I'll respond within 24–48 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a href="#home" class="nav-logo" aria-label="Bhuvansh Kataria portfolio">
+        <span class="logo-chip">&gt;_</span><span class="logo-text">bhuvansh<span class="accent">.dev</span></span>
+      </a>
+      <p class="mono footer-tagline">Backend developer · Open source contributor · CPython · Angular · MDN</p>
+    </div>
+    <div class="footer-socials">
+      <a href="https://github.com/BHUVANSH855" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://leetcode.com/u/Bhuvansh_/" target="_blank" rel="noopener" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+      <a href="https://www.hackerrank.com/profile/BHUVANSH_11351" target="_blank" rel="noopener" aria-label="HackerRank"><i class="fab fa-hackerrank"></i></a>
+      <a href="https://discordapp.com/users/1442638897917202515" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
+      <a href="mailto:bhuvanshkataria@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="footer-bottom">
+      <p class="mono">© <span id="year"></span> Bhuvansh Kataria. All rights reserved.</p>
+      <p class="mono">Future domain: <span class="accent-grad">bhuvansh.xyz</span></p>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<div id="certModal" class="modal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <iframe id="certFrame" title="Certificate preview"></iframe>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
