@@ -1,232 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhuvansh Kataria, Python developer and open source contributor</title>
-<meta name="description" content="Computer science student who fixes bugs in CPython, PyPy, NumPy and other open source projects. Looking for software internships and jobs.">
-<meta property="og:title" content="Bhuvansh Kataria, Python developer">
-<meta property="og:description" content="I fix bugs in the tools Python developers rely on.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0f2a4a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2a4a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' fill='%23ffd343' text-anchor='middle'%3EBK%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Source+Code+Pro:wght@400;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="#main">Bhuvansh Kataria</a>
-    <nav aria-label="Main">
-      <a href="#open-source">Open source</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>I fix bugs in the tools Python developers rely on.</h1>
-        <p class="lead">I'm Bhuvansh, a third-year computer science student at Chandigarh University. I contribute to CPython, PyPy and NumPy, and I'm looking for software internships and jobs.</p>
-        <p class="actions">
-          <a class="button primary" href="assets/resume.pdf" target="_blank" rel="noopener">View résumé</a>
-          <a class="button" href="https://github.com/BHUVANSH855">GitHub</a>
-          <a class="button" href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/">LinkedIn</a>
-        </p>
-      </div>
-
-      <div class="demo" id="demo">
-        <div class="tabs" role="tablist" aria-label="Bugs I fixed">
-          <button role="tab" id="t-cpython" aria-controls="p-cpython" aria-selected="true">CPython</button>
-          <button role="tab" id="t-numpy" aria-controls="p-numpy" aria-selected="false" tabindex="-1">NumPy</button>
-          <button role="tab" id="t-pypy" aria-controls="p-pypy" aria-selected="false" tabindex="-1">PyPy</button>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-cpython" aria-labelledby="t-cpython">
-          <pre><code>&gt;&gt;&gt; import asyncio
-&gt;&gt;&gt; t = asyncio.Task.__new__(asyncio.Task)
-&gt;&gt;&gt; t.get_context()</code></pre>
-          <pre class="out before"><code>Segmentation fault (core dumped)</code></pre>
-          <pre class="out after"><code>&gt;&gt;&gt;   # returns None</code></pre>
-          <p>A task that was never initialised crashed the interpreter. <a href="https://github.com/python/cpython/pull/154898">#154898</a></p>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-numpy" aria-labelledby="t-numpy">
-          <pre><code>&gt;&gt;&gt; import numpy as np
-&gt;&gt;&gt; a = np.empty(1, dtype=object)
-&gt;&gt;&gt; a[0] = a
-&gt;&gt;&gt; np.seterr(all=a)</code></pre>
-          <pre class="out before"><code>Segmentation fault (core dumped)</code></pre>
-          <pre class="out after"><code>TypeError: invalid error mode ...,
-must be a string or None</code></pre>
-          <p>A self-referencing array recursed until the process died. <a href="https://github.com/numpy/numpy/pull/32620">#32620</a></p>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-pypy" aria-labelledby="t-pypy">
-          <pre><code># 20,000 LZMA decompressions on PyPy
-# memory at the start: 63 MiB</code></pre>
-          <pre class="out before"><code>memory at the end: 825 MiB</code></pre>
-          <pre class="out after"><code>memory at the end: 68 MiB</code></pre>
-          <p>Decoder memory is now released as soon as the stream ends. <a href="https://github.com/pypy/pypy/pull/5970">#5970</a></p>
-        </div>
-
-        <button class="fix" id="fix" aria-pressed="false" hidden>Apply my fix</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="open-source">
-    <div class="wrap">
-      <h2>Open source work</h2>
-      <p class="intro"><a href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:python+org:pypy+org:ossf+org:mdn+org:angular+org:numpy+org:pypi+org:AzureCosmosDB&amp;type=pullrequests">150 merged pull requests</a> across the projects below, not counting backports.</p>
-      <ul class="ledger">
-        <li class="row">
-          <h3>Python</h3>
-          <p>CPython, typing, docs, devguide and packaging. I fix interpreter crashes, including <a href="https://github.com/python/cpython/pull/154721">#154721</a> (out-of-bounds read) and <a href="https://github.com/python/cpython/pull/156205">#156205</a> (segfault on deeply nested exception tuples).</p>
-          <a class="count" href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:python&amp;type=pullrequests"><b>25</b> merged PRs</a>
-        </li>
-        <li class="row">
-          <h3>PyPy</h3>
-          <p>Decoding a third EXTENDED_ARG prefix (<a href="https://github.com/pypy/pypy/pull/5843">#5843</a>), releasing LZMA memory at end of stream (<a href="https://github.com/pypy/pypy/pull/5970">#5970</a>) and accepting __index__ arguments in the standard library.</p>
-          <a class="count" href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:pypy&amp;type=pullrequests"><b>7</b> merged PRs</a>
-        </li>
-        <li class="row">
-          <h3>OpenSSF cve-bin-tool</h3>
-          <p>New parsers for Bun (<a href="https://github.com/ossf/cve-bin-tool/pull/6687">#6687</a>), Gradle (<a href="https://github.com/ossf/cve-bin-tool/pull/6772">#6772</a>) and NuGet (<a href="https://github.com/ossf/cve-bin-tool/pull/6850">#6850</a>) files, plus a fix for a regex denial of service (<a href="https://github.com/ossf/cve-bin-tool/pull/6918">#6918</a>).</p>
-          <a class="count" href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:ossf&amp;type=pullrequests"><b>13</b> merged PRs</a>
-        </li>
-        <li class="row">
-          <h3>MDN Web Docs</h3>
-          <p>Browser compatibility data, such as WebRTC scalabilityMode (<a href="https://github.com/mdn/browser-compat-data/pull/30319">#30319</a>), and shared attribute links on 63 SVG element pages (<a href="https://github.com/mdn/content/pull/46632">#46632</a>).</p>
-          <a class="count" href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:mdn&amp;type=pullrequests"><b>77</b> merged PRs</a>
-        </li>
-        <li class="row">
-          <h3>Angular</h3>
-          <p>Stopped stale values being written back to form controls during debounce (<a href="https://github.com/angular/angular/pull/69436">#69436</a>) and fixed dark theme contrast (<a href="https://github.com/angular/components/pull/33367">#33367</a>).</p>
-          <a class="count" href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:angular&amp;type=pullrequests"><b>22</b> merged PRs</a>
-        </li>
-        <li class="row">
-          <h3>NumPy, PyPI and Azure Cosmos DB</h3>
-          <p>A NumPy segfault fix (<a href="https://github.com/numpy/numpy/pull/32620">#32620</a>), a PyPI interface fix (<a href="https://github.com/pypi/warehouse/pull/20501">#20501</a>) and best-practice rules for the Cosmos DB agent kit (<a href="https://github.com/AzureCosmosDB/cosmosdb-agent-kit/pull/177">#177</a>).</p>
-          <a class="count" href="https://github.com/search?q=author:BHUVANSH855+is:pr+is:merged+org:numpy+org:pypi+org:AzureCosmosDB&amp;type=pullrequests"><b>6</b> merged PRs</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="projects" class="tint">
-    <div class="wrap">
-      <h2>Projects</h2>
-      <article class="feature">
-        <div>
-          <h3><a href="https://github.com/BHUVANSH855/PyRift">PyRift</a></h3>
-          <p>A static analyser that catches code which behaves differently across CPython versions, or between CPython and PyPy. 144 rules, no dependencies, more than 2,400 tests, and reports ready for CI.</p>
-          <p class="stack">Python, ast, pytest, GitHub Actions</p>
-        </div>
-        <div class="install">
-          <pre><code>pip install pyrift</code></pre>
-          <button class="copy" data-copy="pip install pyrift" hidden>Copy command</button>
-          <a href="https://pypi.org/project/pyrift/">View on PyPI</a>
-        </div>
-      </article>
-      <div class="projects">
-        <article class="project">
-          <h3><a href="https://github.com/AnthropicBots/hiero-bot-py">Hydra Maintainer</a></h3>
-          <p>A self-hostable GitHub App that scores pull request health, suggests reviewers and automates triage. I am its main maintainer and made Stripe billing events and installation webhooks reliable. Available on <a href="https://github.com/marketplace/hydra-maintainer">GitHub Marketplace</a>.</p>
-          <p class="stack">Python, FastAPI, SQLAlchemy, SQLite or PostgreSQL</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/ReviewToolkits/pypy-review-toolkit">pypy-review-toolkit</a></h3>
-          <p>Eleven scanners that audit the PyPy interpreter and JIT. It produced <a href="https://github.com/ReviewToolkits/pypy-review-findings">15 catalogued findings</a>, 12 of them reproduced.</p>
-          <p class="stack">Python, tree-sitter, RPython</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/AnthropicBots/IssueScout">IssueScout</a></h3>
-          <p>Ranks open GitHub issues from comments, commits and timelines, and shows why each one is recommended. Backed by 620 backend tests.</p>
-          <p class="stack">Python, FastAPI, React, TypeScript</p>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/BHUVANSH855/ai-attendance-insights-snowflake">Attendance Risk Insights</a></h3>
-          <p>A Random Forest flags students at risk of detention, and Cortex AI drafts an action plan for their mentor.</p>
-          <p class="stack">scikit-learn, Snowflake Cortex AI, Streamlit, SQL</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <h2>About me</h2>
-      <div class="about">
-        <div>
-          <p>I like the part of software most people never see: interpreters, parsers and developer tools. I learn by reading the code, reproducing the bug and working through review with maintainers.</p>
-          <ul class="facts">
-            <li>One of three coordinators of the <a href="https://docs.python.org/pa/">Punjabi translation of the Python docs</a></li>
-            <li>Project Admin, Social Summer of Code 2026</li>
-            <li>Rank 20 of 5,000+ contributors in Elite Coders Winter of Code 2026</li>
-            <li>Rank 18 in Open Source Connect Global 2026</li>
-          </ul>
-          <h3>Education</h3>
-          <p>B.E. Computer Science and Engineering, Chandigarh University, 2024 to 2028. CGPA 7.0 of 10.</p>
-          <p>D.A.V. Centenary Public School (CBSE), Class XII, 2022 to 2024. 70%.</p>
-        </div>
-        <div>
-          <h3>Certificates</h3>
-          <ul class="certs">
-          <li><a href="images/certificates/CU.png" target="_blank" rel="noopener">Advanced Gen AI and Prompt Engineering</a><span>Chandigarh University, 2025</span></li>
-          <li><a href="images/certificates/PYTHON_DATA_ANALYTICS.pdf" target="_blank" rel="noopener">Python Data Analytics</a><span>Meta on Coursera, 2025</span></li>
-          <li><a href="images/certificates/USING_DATABSE_WITH_PYTHON.pdf" target="_blank" rel="noopener">Using Databases with Python</a><span>University of Michigan, 2025</span></li>
-          <li><a href="images/certificates/PYTHON_FOR_DATA_SCIENCE.pdf" target="_blank" rel="noopener">Python for Data Science, AI and Development</a><span>IBM on Coursera, 2024</span></li>
-          <li><a href="images/certificates/HACKERRANK.pdf" target="_blank" rel="noopener">Software Engineer Intern certificate</a><span>HackerRank, 2025</span></li>
-          <li><a href="images/certificates/DELOITTE.pdf" target="_blank" rel="noopener">Technology Job Simulation</a><span>Deloitte on Forage, 2025</span></li>
-          <li><a href="images/certificates/ECWoC'26.jpeg" target="_blank" rel="noopener">Elite Coders Winter of Code, rank 20</a><span>ECWoC, 2026</span></li>
-          <li><a href="images/certificates/OSCG'26.jpeg" target="_blank" rel="noopener">Open Source Connect Global, participation</a><span>OSCG, 2026</span></li>
-          </ul>
-        </div>
-      </div>
-      <h3>Skills</h3>
-      <dl class="skills">
-        <div><dt>Languages</dt><dd>Python, C, C++, JavaScript, TypeScript, SQL</dd></div>
-        <div><dt>Python internals</dt><dd>CPython, RPython, AST analysis, tree-sitter</dd></div>
-        <div><dt>Backend and web</dt><dd>FastAPI, Flask, REST APIs, React, Streamlit</dd></div>
-        <div><dt>ML and data</dt><dd>scikit-learn, NumPy, pandas, Matplotlib</dd></div>
-        <div><dt>Databases</dt><dd>MySQL, SQLite, Snowflake, Cosmos DB</dd></div>
-        <div><dt>Tools</dt><dd>pytest, GitHub Actions, Docker, Git, Linux</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Hiring an intern or a junior developer?</h2>
-      <p>Email me about the role. I'm glad to walk through any of the fixes above.</p>
-      <p class="actions">
-        <a class="button primary" href="mailto:bhuvanshkataria@gmail.com">bhuvanshkataria@gmail.com</a>
-        <button class="button copy" data-copy="bhuvanshkataria@gmail.com" hidden>Copy email</button>
-      </p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Bhuvansh Kataria, Chandigarh, India</span>
-    <span>
-      <a href="https://github.com/BHUVANSH855">GitHub</a>
-      <a href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/">LinkedIn</a>
-      <a href="https://x.com/Bhuvansh__00">X</a>
-      <a href="https://leetcode.com/u/Bhuvansh_/">LeetCode</a>
-    </span>
-  </div>
-</footer>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhuvansh Kataria — Python & Backend Engineer</title>
+<meta name="description" content="Bhuvansh Kataria builds Python developer tools and backend systems. Explore contributions to CPython, PyPy, OpenSSF and NumPy, selected projects and resume.">
 <script src="main.js"></script>
-</body>
-</html>
+<link rel="stylesheet" href="main.css">
+
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h6"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.2c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .6Z"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="#top">Bhuvansh Kataria</a>
+<button hidden class="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+<nav id="links" aria-label="Main"><a href="#work">Open source</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="nav-tools">
+<button type="button" hidden class="theme" role="switch" aria-label="Light theme" aria-checked="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>
+</button>
+<a class="contact" href="https://calendar.app.google/NMmtPqc5w9MUjEbu8" target="_blank" rel="noopener" aria-label="Let’s have a quick talk — choose a 15-minute Google Meet slot"><svg><use href="#calendar"/></svg>Let’s have a quick talk</a>
+</div></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<div class="intro">
+<a class="status" href="#contact">
+<strong>Available for work</strong>
+<span>Internships · Full-time · Contract</span>
+</a>
+<h1>Bhuvansh<br>Kataria</h1>
+<p class="title">Python &amp; Backend Engineer</p>
+<p>I fix bugs in CPython and PyPy, build developer tools, and <a href="#punjabi">coordinate Python’s Punjabi docs</a>.</p>
+<div class="actions">
+<a class="primary" href="https://github.com/BHUVANSH855/Portfolio/blob/main/RESUME.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg>Resume</a>
+<a href="https://github.com/BHUVANSH855"><svg><use href="#gh"/></svg>GitHub</a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2 2h20v20H2z"/><path fill="#101416" d="M5 9h3v10H5zm1.5-4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 1 1 0-3.4zM10 9h3v1.4c1-2.3 6-2.6 6 2.6v6h-3v-5.4c0-2.7-3-2.7-3 0V19h-3z"/></svg></a>
+</div></div>
+<div class="art" role="group" aria-label="Explore my merged pull requests by organization">
+<svg class="orbit" viewBox="0 0 500 500" aria-hidden="true"><circle r="230" cx="250" cy="250" stroke-dasharray="1 9"/><circle r="187" cx="250" cy="250"/><circle r="115" cx="250" cy="250" stroke-dasharray="2 7"/><circle r="85" cx="250" cy="250"/><path transform="rotate(0 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(22.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(45 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(67.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(90 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(112.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(135 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(157.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(180 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(202.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(225 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(247.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(270 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(292.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/><path transform="rotate(315 250 250)" d="M250 250V63" stroke-dasharray="3 5"/><circle transform="rotate(337.5 250 250)" cx="250" cy="63" r="3" fill="#65e7bc" stroke="none"/></svg>
+<a class="hub" href="https://github.com/BHUVANSH855" aria-label="My GitHub profile"><svg><use href="#gh"/></svg></a>
+<div class="ring">
+<a class="node" style="left:50.00%;top:12.60%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Apython" aria-label="Python, 31 merged PRs"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9InB5dGhvbi1vcmlnaW5hbC1hIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjcwLjI1MiIgeTE9IjEyMzcuNDc2IiB4Mj0iMTcwLjY1OSIgeTI9IjExNTEuMDg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC41NjMgMCAwIC0uNTY4IC0yOS4yMTUgNzA3LjgxNykiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVBOUZENCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMwNjk5OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyMDkuNDc0IiB5MT0iMTA5OC44MTEiIHgyPSIxNzMuNjIiIHkyPSIxMTQ5LjUzNyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguNTYzIDAgMCAtLjU2OCAtMjkuMjE1IDcwNy44MTcpIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkQ0M0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU4NzMiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjcHl0aG9uLW9yaWdpbmFsLWEpIiBkPSJNNjMuMzkxIDEuOTg4Yy00LjIyMi4wMi04LjI1Mi4zNzktMTEuOCAxLjAwNy0xMC40NSAxLjg0Ni0xMi4zNDYgNS43MS0xMi4zNDYgMTIuODM3djkuNDExaDI0LjY5M3YzLjEzN0gyOS45NzdjLTcuMTc2IDAtMTMuNDYgNC4zMTMtMTUuNDI2IDEyLjUyMS0yLjI2OCA5LjQwNS0yLjM2OCAxNS4yNzUgMCAyNS4wOTYgMS43NTUgNy4zMTEgNS45NDcgMTIuNTE5IDEzLjEyNCAxMi41MTloOC40OTFWNjcuMjM0YzAtOC4xNTEgNy4wNTEtMTUuMzQgMTUuNDI2LTE1LjM0aDI0LjY2NWM2Ljg2NiAwIDEyLjM0Ni01LjY1NCAxMi4zNDYtMTIuNTQ4VjE1LjgzM2MwLTYuNjkzLTUuNjQ2LTExLjcyLTEyLjM0Ni0xMi44MzctNC4yNDQtLjcwNi04LjY0NS0xLjAyNy0xMi44NjYtMS4wMDh6TTUwLjAzNyA5LjU1N2MyLjU1IDAgNC42MzQgMi4xMTcgNC42MzQgNC43MjEgMCAyLjU5My0yLjA4MyA0LjY5LTQuNjM0IDQuNjktMi41NiAwLTQuNjMzLTIuMDk3LTQuNjMzLTQuNjktLjAwMS0yLjYwNCAyLjA3My00LjcyMSA0LjYzMy00LjcyMXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHBhdGggZmlsbD0idXJsKCNweXRob24tb3JpZ2luYWwtYikiIGQ9Ik05MS42ODIgMjguMzh2MTAuOTY2YzAgOC41LTcuMjA4IDE1LjY1NS0xNS40MjYgMTUuNjU1SDUxLjU5MWMtNi43NTYgMC0xMi4zNDYgNS43ODMtMTIuMzQ2IDEyLjU0OXYyMy41MTVjMCA2LjY5MSA1LjgxOCAxMC42MjggMTIuMzQ2IDEyLjU0NyA3LjgxNiAyLjI5NyAxNS4zMTIgMi43MTMgMjQuNjY1IDAgNi4yMTYtMS44MDEgMTIuMzQ2LTUuNDIzIDEyLjM0Ni0xMi41NDd2LTkuNDEySDYzLjkzOHYtMy4xMzhoMzcuMDEyYzcuMTc2IDAgOS44NTItNS4wMDUgMTIuMzQ4LTEyLjUxOSAyLjU3OC03LjczNSAyLjQ2Ny0xNS4xNzQgMC0yNS4wOTYtMS43NzQtNy4xNDUtNS4xNjEtMTIuNTIxLTEyLjM0OC0xMi41MjFoLTkuMjY4ek03Ny44MDkgODcuOTI3YzIuNTYxIDAgNC42MzQgMi4wOTcgNC42MzQgNC42OTIgMCAyLjYwMi0yLjA3NCA0LjcxOS00LjYzNCA0LjcxOS0yLjU1IDAtNC42MzMtMi4xMTctNC42MzMtNC43MTkgMC0yLjU5NSAyLjA4My00LjY5MiA0LjYzMy00LjY5MnoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHJhZGlhbEdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYyIgY3g9IjE4MjUuNjc4IiBjeT0iNDQ0LjQ1IiByPSIyNi43NDMiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtLjI0IC0xLjA1NSAwIDUzMi45NzkgNTU3LjU3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNCOEI4QjgiIHN0b3Atb3BhY2l0eT0iLjQ5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdGN0Y3RiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cGF0aCBvcGFjaXR5PSIuNDQ0IiBmaWxsPSJ1cmwoI3B5dGhvbi1vcmlnaW5hbC1jKSIgZD0iTTk3LjMwOSAxMTkuNTk3YzAgMy41NDMtMTQuODE2IDYuNDE2LTMzLjA5MSA2LjQxNi0xOC4yNzYgMC0zMy4wOTItMi44NzMtMzMuMDkyLTYuNDE2IDAtMy41NDQgMTQuODE1LTYuNDE3IDMzLjA5Mi02LjQxNyAxOC4yNzUgMCAzMy4wOTEgMi44NzIgMzMuMDkxIDYuNDE3eiIvPjwvc3ZnPgo=" alt=""><span>Python<small>31 merged PRs</small></span></a>
+<a class="node" style="left:76.45%;top:23.55%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Anumpy" aria-label="NumPy, 1 merged PR"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjNERBQkNGIiBkPSJtNTUuMDEyIDI2LjAwNi0yMS4zOC0xMC43ODlMMTAuMTU0IDI2LjkzbDIxLjk2OSAxMS4wMjdabTkuODA4IDQuOTUxTDg3LjI0MSA0Mi4yOCA2My45ODIgNTMuOTU1bC0yMi0xMS4wNDNabTI5Ljk0OC0xNS41ODEgMjMuMDM3IDExLjU1Mkw5Ny4yIDM3LjI3MiA3NC43MzUgMjUuOTM4Wk04NC44NTMgMTAuNCA2NC4xMTMgMCA0My41OTggMTAuMjQgNjQuOTcgMjEuMDE0Wk02OC42NCA5OS43MDJWMTI4bDI1LjEyMi0xMi41MzctLjAyMy0yOC4zMVpNOTMuNzI3IDc3LjI3bC0uMDI4LTI4LjAxMi0yNS4wNiAxMi40NThWODkuNzRabTMwLjE1OC01LjI0NnYyOC40MWwtMjEuNDMgMTAuNjktLjAxNy0yOC4yNzl6bTAtOS45MzVWMzQuMjVsLTIxLjQ3IDEwLjY3My4wMTYgMjguMDY4eiIvPjxwYXRoIGZpbGw9IiM0Yzc1Y2YiIGQ9Im01OS43NyA2MS43MTYtMTYuOTE4LTguNTEyVjg5Ljk3cy0yMC43LTQ0LjAzMy0yMi42MTItNDcuOTljLS4yNDYtLjUxMy0xLjI2My0xLjA3LTEuNTIyLTEuMjA5LTMuNzMxLTEuOTQ3LTE0LjYwMy03LjQ1LTE0LjYwMy03LjQ1djY0Ljk3N2wxNS4wNCA4LjA2M1Y3Mi4zODJzMjAuNDc4IDM5LjM0NiAyMC42ODkgMzkuNzhjLjIxNC40MjkgMi4yNTcgNC41NyA0LjQ1OSA2LjAyOCAyLjkyIDEuOTM5IDE1LjQ1OCA5LjQ3NyAxNS40NTggOS40Nzd6IiAvPjwvc3ZnPgo=" alt=""><span>NumPy<small>1 merged PR</small></span></a>
+<a class="node" style="left:87.40%;top:50.00%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Aangular" aria-label="Angular, 22 merged PRs"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIxNC43MDQiIHgyPSIxMTAuOTg1IiB5MT0iNDYuMjciIHkyPSI5Mi4wMjQiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCAxMzApIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTQwMDM1Ii8+PHN0b3Agb2Zmc2V0PSIuMjQiIHN0b3AtY29sb3I9IiNmNjBhNDgiLz48c3RvcCBvZmZzZXQ9Ii4zNTIiIHN0b3AtY29sb3I9IiNmMjA3NTUiLz48c3RvcCBvZmZzZXQ9Ii40OTQiIHN0b3AtY29sb3I9IiNkYzA4N2QiLz48c3RvcCBvZmZzZXQ9Ii43NDUiIHN0b3AtY29sb3I9IiM5NzE3ZTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YzAwZjUiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Im0xMjQuNSAyMS4zLTQuNCA2OC42TDc4LjMgMGw0Ni4yIDIxLjN6bS0yOSA4OC43TDY0IDEyOGwtMzEuNS0xOCA2LjQtMTUuNWg1MC4zbDYuMyAxNS41ek02NCAzNC4xbDE2LjUgNDAuMmgtMzNMNjQgMzQuMXpNNy45IDg5LjkgMy41IDIxLjMgNDkuNyAwIDcuOSA4OS45eiIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjI4LjczMyIgeDI9IjkxLjc0MiIgeTE9IjExNy4wNzEiIHkyPSI0NS4xOTUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCAxMzApIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYzMWQ5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY1YmUxIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Im0xMjQuNSAyMS4zLTQuNCA2OC42TDc4LjMgMGw0Ni4yIDIxLjN6bS0yOSA4OC43TDY0IDEyOGwtMzEuNS0xOCA2LjQtMTUuNWg1MC4zbDYuMyAxNS41ek02NCAzNC4xbDE2LjUgNDAuMmgtMzNMNjQgMzQuMXpNNy45IDg5LjkgMy41IDIxLjMgNDkuNyAwIDcuOSA4OS45eiIvPjwvc3ZnPgo=" alt=""><span>Angular<small>22 merged PRs</small></span></a>
+<a class="node" style="left:76.45%;top:76.45%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3AAzureCosmosDB" aria-label="Azure Cosmos DB, 4 merged PRs"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWEiIHgxPSI2MC45MTkiIHkxPSI5LjYwMiIgeDI9IjE4LjY2NyIgeTI9IjEzNC40MjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMTE0QThCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDY2OUJDIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWIiIHgxPSI3NC4xMTciIHkxPSI2Ny43NzIiIHgyPSI2NC4zNDQiIHkyPSI3MS4wNzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLW9wYWNpdHk9Ii4zIi8+PHN0b3Agb2Zmc2V0PSIuMDcxIiBzdG9wLW9wYWNpdHk9Ii4yIi8+PHN0b3Agb2Zmc2V0PSIuMzIxIiBzdG9wLW9wYWNpdHk9Ii4xIi8+PHN0b3Agb2Zmc2V0PSIuNjIzIiBzdG9wLW9wYWNpdHk9Ii4wNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWMiIHgxPSI2OC43NDIiIHkxPSI1Ljk2MSIgeDI9IjExNS4xMjIiIHkyPSIxMjkuNTI1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNDQ0JGNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4OTJERiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik00Ni4wOS4wMDJoNDAuNjg1TDQ0LjU0MSAxMjUuMTM3YTYuNDg1IDYuNDg1IDAgMDEtNi4xNDYgNC40MTNINi43MzNhNi40ODIgNi40ODIgMCAwMS01LjI2Mi0yLjY5OSA2LjQ3NCA2LjQ3NCAwIDAxLS44NzYtNS44NDhMMzkuOTQ0IDQuNDE0QTYuNDg4IDYuNDg4IDAgMDE0Ni4wOSAweiIgZmlsbD0idXJsKCNhenVyZS1vcmlnaW5hbC1hKSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjU4NyA0LjQ2OCkgc2NhbGUoLjkxOTA0KSIvPjxwYXRoIGQ9Ik05Ny4yOCA4MS42MDdIMzcuOTg3YTIuNzQzIDIuNzQzIDAgMDAtMS44NzQgNC43NTFsMzguMSAzNS41NjJhNS45OTEgNS45OTEgMCAwMDQuMDg3IDEuNjFoMzMuNTc0eiIgZmlsbD0iIzAwNzhkNCIvPjxwYXRoIGQ9Ik00Ni4wOS4wMDJBNi40MzQgNi40MzQgMCAwMDM5LjkzIDQuNUwuNjQ0IDEyMC44OTdhNi40NjkgNi40NjkgMCAwMDYuMTA2IDguNjUzaDMyLjQ4YTYuOTQyIDYuOTQyIDAgMDA1LjMyOC00LjUzMWw3LjgzNC0yMy4wODkgMjcuOTg1IDI2LjEwMWE2LjYxOCA2LjYxOCAwIDAwNC4xNjUgMS41MTloMzYuMzk2bC0xNS45NjMtNDUuNjE2LTQ2LjUzMy4wMTFMODYuOTIyLjAwMnoiIGZpbGw9InVybCgjYXp1cmUtb3JpZ2luYWwtYikiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC41ODcgNC40NjgpIHNjYWxlKC45MTkwNCkiLz48cGF0aCBkPSJNOTguMDU1IDQuNDA4QTYuNDc2IDYuNDc2IDAgMDA5MS45MTcuMDAySDQ2LjU3NWE2LjQ3OCA2LjQ3OCAwIDAxNi4xMzcgNC40MDZsMzkuMzUgMTE2LjU5NGE2LjQ3NiA2LjQ3NiAwIDAxLTYuMTM3IDguNTVoNDUuMzQ0YTYuNDggNi40OCAwIDAwNi4xMzYtOC41NXoiIGZpbGw9InVybCgjYXp1cmUtb3JpZ2luYWwtYykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC41ODcgNC40NjgpIHNjYWxlKC45MTkwNCkiLz48L3N2Zz4K" alt=""><span>Azure Cosmos DB<small>4 merged PRs</small></span></a>
+<a class="node" style="left:50.00%;top:87.40%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Aossf" aria-label="OpenSSF, 13 merged PRs"><img src="data:image/png;base64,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" alt=""><span>OpenSSF<small>13 merged PRs</small></span></a>
+<a class="node" style="left:23.55%;top:76.45%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Apypi" aria-label="PyPI, 1 merged PR"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjZjdmN2Y0IiBkPSJtNTUuMDMgMjkuNDctMTguMzk2IDYuNjY4IDE4LjEyNyA2LjU3NSAxOC40MDItNi42Nzd6TTM2LjgxOCA0NC4yOTVsLTE4LjM5MyA2LjY3NyAxOC4xMjcgNi41NjYgMTguNC02LjY2OHoiLz48cGF0aCBmaWxsPSIjZWZlZWVhIiBkPSJtMzYuNjM0IDM2LjEzOC0uMDA2IDIxLjIxMiAxOC4xMzMgNi41NzVWNDIuNzEzek0xOC40MjUgNTAuOTcydjIxLjIxMmwxOC4xMjcgNi41NzdWNTcuNTM4WiIvPjxwYXRoIGZpbGw9IiNmN2Y3ZjQiIGQ9Im0zNi44MTggNTcuNDgtMTguMzkzIDYuNjc0IDE4LjEyNyA2LjU3NSAxOC40LTYuNjczem0tMTguMjEgMTQuODQxTC4yMTMgNzguOTg4bDE4LjEyNyA2LjU3NSAxOC4zOS02LjY2NVoiLz48cGF0aCBmaWxsPSIjZWZlZWVhIiBkPSJNMTguNDI1IDY0LjE1NHYyMS4yMThsMTguMTI3IDYuNTc1VjcwLjcyOVpNLjIxNCA3OC45ODhsLS4wMDYgMjEuMjE4IDE4LjEzMyA2LjU3NVY4NS41NjNabTE4LjIxMSA2LjU5OXYyMS4yMThsMTguMTI3IDYuNTYzVjkyLjE1NlptMTguMjEgNi41OTMtLjAwNyAyMS4yMTIgMTguMTMzIDYuNTc3Vjk4Ljc1WiIvPjxwYXRoIGZpbGw9IiMyZjY0OTEiIGQ9Im05MS40NSA4LjAzMS0xOC4yMDMgNi42LS4wMDgtLjAwMS0xOC4zOTYgNi42NjctLjAwNCAyMS4yMTIgMTguMTM0IDYuNTc1VjI3Ljg3MmwxOC4xOTMtNi42MDQuMDE2LjAwNiAxOC40MDEtNi42Njh6bS0zNi40MiAzNC42MS0xOC4zOTYgNi42NzIgMTguMTI3IDYuNTc1IDE4LjQwMi02LjY3M1ptLTE4LjM5NiA2LjY3OC0uMDA2IDIxLjIxOCAxOC4xMzMgNi41NzVWNTUuODk0Wm0wIDIxLjQyOC0uMDA2IDIxLjIyMyAxOC4xMzMgNi41NjVWNzcuMzI0WiIvPjxwYXRoIGZpbGw9IiNmZmM5MWQiIGQ9Im05MS4yNiAyOS41MzkgMTguMTMyIDYuNTc1IDE4LjQtNi42NzItMTguMTMyLTYuNTc1em0wIDAiLz48cGF0aCBmaWxsPSIjZmZkMjQyIiBkPSJtMTI3Ljc5MyAyOS40NDktMTguNDAyIDYuNjY1djIxLjIxOGwxOC40MDItNi42NzF6bTAgMjEuNDIxLTE4LjQwMiA2LjY2MnYuMDAybC0xOC4wMjUgNi41M3YtLjAwOGwtMTguMzkzIDYuNjczdjIxLjIxOGwxOC4yMDktNi42MDd2LjAxNGwxOC4yMS02LjU5N3YuMDA0bDE4LjQtNi42Njd6bS0xOC4yMSAyOC4wMjgtMTguMjE3IDYuNTk5di0uMDA2bC0xOC4zOTMgNi42NjV2MjEuMjEybDE4LjIwOS02LjU5OXYuMDEybDE4LjQwMS02LjY3MXoiLz48cGF0aCBmaWxsPSIjMzc3NWE5IiBkPSJtMTA5LjU4MyAxNC42MTItMTguMjE3IDYuNnYtLjAxbC0xOC4zOTMgNi42N1Y0OS4wOWwxOC4yMDktNi42MDR2LjAxMWwxOC40MDEtNi42NzN6bTAgMjEuNDI0TDkxLjM2NiA0Mi42NHYtLjAxMkw3Mi45NzMgNDkuMjkgNTQuNzYgNTUuODk0djIxLjIxOGwxOC4yMTItNi41OTl2LjAwNGwxOC4yMDktNi41OTh2LjAwNmwxOC40MDEtNi42NjdabS0zNi40MiAzNC42Mkw1NC43NiA3Ny4zMjR2MjEuMjExbDE4LjQwMi02LjY2N3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNODAuODkgMzIuMDA5YTMuNDEgMy40MSAwIDAgMC0xLjA1LjIxM2MtMS45NS43MS0zLjUzNCAyLjk1OC0zLjUzNCA1LjAyNiAwIDIuMDY5IDEuNTgzIDMuMTcgMy41MzQgMi40NjQgMS45NTEtLjcwOSAzLjUzMy0yLjk1OCAzLjUzMy01LjAyNiAwLTEuNjgtMS4wNDUtMi43MjUtMi40ODQtMi42Nzd6bTQ2LjkwMyA0MC4yODlMMTA5LjM5IDc4Ljk3djIxLjIxOGwxOC40MDItNi42NzJ6bS0yNC4wMyAxNS43NjNhMy40MSAzLjQxIDAgMCAwLTEuMDUuMjEzYy0xLjk1MS43MDUtMy41MzQgMi45NTMtMy41MzQgNS4wMjIgMCAyLjA2OCAxLjU4MyAzLjE3MyAzLjUzMyAyLjQ2NCAxLjk1LS43MDUgMy41MzQtMi45NTcgMy41MzQtNS4wMjYgMC0xLjY3Ny0xLjA0Ni0yLjcyMS0yLjQ4NC0yLjY3M3ptLTMwLjYgNC4wMjNMNTQuNzYgOTguNzV2MjEuMjE4bDE4LjQwMi02LjY3M3oiLz48cGF0aCBmaWxsPSIjY2NjIiBkPSJNOTEuMzggNy44MzYgNTQuNzczIDIxLjFhLjIwOC4yMDggMCAwIDAtLjEzNy4xOTZsLS4wMDIgOC4wOTctMTguMDcgNi41NDhhLjIwOC4yMDggMCAwIDAtLjEzNy4xOTZsLS4wMDIgOC4wNzktMTguMDcgNi41NmEuMjA4LjIwOCAwIDAgMC0uMTM4LjE5NVY3Mi4wNEwuMTQxIDc4Ljc5NGEuMjA4LjIwOCAwIDAgMC0uMTM1LjE5NEwwIDEwMC4yMDZjMCAuMDg4LjA1NS4xNjYuMTM3LjE5Nmw1NC41NTQgMTkuNzYzYS4yMDguMjA4IDAgMCAwIC4xNCAwbDczLjAzMi0yNi40NTJhLjIwOC4yMDggMCAwIDAgLjEzNy0uMTk2VjI5LjQ0M2EuMjA4LjIwOCAwIDAgMC0uMTM3LS4xOTZsLTE3Ljk5OC02LjUyOC0uMDc0LTguMTA3di0uMDA2YS4yMDguMjA4IDAgMCAwLS4xMzctLjE5NUw5MS41MiA3LjgzNWEuMjA4LjIwOCAwIDAgMC0uMTQxIDB6bS4wNy40MTcgMTcuNTI0IDYuMzUzLTE3LjU5IDYuMzc0LTE3LjUzLTYuMzQ2em0xNy45MjQgNi42NTVWMzUuNjhsLTE3Ljk4NiA2LjUyM1YyMS40MjZabS0zNi4zMjcuMDE0IDE3LjUxMiA2LjM0Ni0xNy41ODYgNi4zODMtMTcuNTE4LTYuMzU0Wm0xNy45MjcgNi42MzZ2MjAuOTRsLjA1MS4wMzUtMTcuODQ1IDYuNDYxVjI4LjAxOVptLTM1LjkyLjAzNSAxNy43MTEgNi40MjRWNDguNzlsLTE3LjcxOC02LjQyNlptNTQuNTU1IDEuNDc3IDE3LjU3NiA2LjM3My0xNy4zOTYgNi4zMDljLjEyMi00LjM2OS0uMDI3LTguNTEzLS4xOC0xMi42ODJ6bTE3Ljk3NiA2LjY3NXYyMC43N2wtMTcuNzk2IDYuNDU1VjM2LjE5MlptLTcyLjk0OS4wOS0uMDA0IDEyLjYxLTE3LjM4Ny02LjMwN3ptNTQuNTQ4IDYuNTY1djIwLjc4M2wtMTcuNjEgNi4zODFWNDIuNzg3Wm0tNzIuMzQyLjAzMyAxNy4zNDYgNi4yOTMtMTcuMzUgNi4yOTIuMDAyLTQuNjQ4di0uMDA2em0xOC4xODggNi40MjkgMTcuNTI1IDYuMzUzLTE3Ljc5NCA2LjQ1Mi0xNy41Mi02LjM1NHptMzUuOTQ0LjEyOXYyMC43ODNsLTE3LjYwNiA2LjM4MVY0OS4zNjhabS01NC41NSAxLjY3LS4wMDMgMTIuNjA4LTE3LjM4OS02LjI5N3ptMzYuMzQgNC45MjZ2MjAuNzg1bC0xNy43OTUgNi40NDZWNTYuMDQxWm0tMzUuOTIyLjAyOCAxNy43MTIgNi40MjR2MjAuNzhsLTE3LjcxOC02LjQyN1ptOTAuNzQzIDEuNTUxVjcxLjk1bC0xNy43OTYgNi40NVY1Ny42MVptLTEwOC45NTIuMTAyIDE3LjM2OSA2LjI5MS0xNy4zNyA2LjI5OVptOTAuNTUgNi41NnYyMC43ODRsLTE3LjYxIDYuMzgyVjY0LjIxem0tNzIuODM5LjA0NnYxMi41NmwtMTcuMzEtNi4yOHptNTQuNjMgNi41NDZ2MjAuNzc3bC0xNy43OTYgNi40NTRWNzAuODc2Wm0tNzIuMzQxLjAzMSAxNy43MTEgNi40MjVWOTEuNjVsLTE3LjcxMS02LjQyNFY3Mi4xODRabTU0LjEzIDYuMzZ2MjEuMTM2bC4wNTkuMDQtMTcuODUzIDYuNDdWNzcuMzI0bC0uMDM3LS4wNTN6bS0zNS45MjEuMjMxIDE3LjcxNCA2LjQyNnYyMC43NzRsLTE3LjcyLTYuNDE1em05MC43NDMgMS41NTF2MjAuNzhsLTE3Ljc5NiA2LjQ0NVY3OS4wNVptLTEwOS4zNjguMDlWODUuM0wuODIzIDc4Ljk5Wm05MC45NjcgNi41OHYyMC43N2MtNy40OCAyLjcxMy00LjExNCAxLjQ5My41MTUtLjE4M2wtMTguMTI1IDYuNTY1Vjg1LjY0NFpNLjQyIDc5LjI4NmwxNy43MTIgNi40MjR2MjAuNzdMLjQxNSAxMDAuMDZabTkwLjU1MyA2LjU2N3YyMC43NzFsLTE3LjYwNiA2LjM4MlY5Mi4yMzVabS03Mi4zNDEuMDMgMTcuNzExIDYuNDJ2MjAuNzY3bC40OTIuMTc5LjAwNi0yMC43NzQgMTcuNzEyIDYuNDJ2MjAuNzc4bC0zNS45Mi0xMy4wMTNabTAgMjAuNzc3IDE3LjcxMSA2LjQxNHYtLjAwNGMyMi41MjggOC4xNzMtOC45NjgtMy4yNDctMTcuNzExLTYuNDF6bTU0LjEzLTE0LjIxdjIwLjc3MWwtMTUuODg4IDUuNzYtMS45MDYuNjkyVjk4Ljg5OFoiLz48L3N2Zz4NCg==" alt=""><span>PyPI<small>1 merged PR</small></span></a>
+<a class="node" style="left:12.60%;top:50.00%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Amdn" aria-label="MDN Web Docs, 77 merged PRs"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTJjOGZmIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TUROIFdlYiBEb2NzPC90aXRsZT48cGF0aCBkPSJtMjEuNTM4IDEuMS02Ljc0NSAyMS44aC0yLjc3TDE4Ljc3IDEuMVpNMjQgMS4xdjIxLjhoLTIuNDYyVjEuMVptLTEyIDB2MjEuOEg5LjUzOFYxLjFabS0yLjQ2MiAwTDIuNzcgMjIuOUgwTDYuNzQ2IDEuMVoiLz48L3N2Zz4=" alt=""><span>MDN Web Docs<small>77 merged PRs</small></span></a>
+<a class="node" style="left:23.55%;top:23.55%" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Apypy" aria-label="PyPy, 7 merged PRs"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZkMjY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHlQeTwvdGl0bGU+PHBhdGggZD0iTTEyLjk0NyAwYy0uMDk5IDAtLjIuMDA1LS4zLjAxNmEyLjcwNiAyLjcwNiAwIDAgMC0xLjI3LjQ0N2MtLjE2NC4wMDktLjMyNC4wMzgtLjQ4OC4wNTMtMS43OC4yNzktMy4wMzcgMS4xOTctMy45MiAyLjI4Ni0xLjcwMiAyLjUxNS0xLjcxMSA2LjA5Mi0xLjQ4MSA4LjQ3MWE2LjU1IDYuNTUgMCAwIDEgMS44Ni0zLjc2NWMuMDY5LS4wNjkuMTUtLjEzNi4yMi0uMjE3bC4wMzQtLjAzNGMuMDktLjA3OC4xOC0uMTU0LjI3Mi0uMjI4YTguODcgOC44NyAwIDAgMSAuNDE2LS4zMDljLjAyOC0uMDE0LjA1Ni0uMDI3LjA4NC0uMDU1bC40MzYtLjI3My4wMy0uMDE2LjA2OC0uMDM1YTQuOTkgNC45OSAwIDAgMSAuNDc4LS4yMjVjLjAyOS0uMDE0LjA3LS4wMjkuMDk4LS4wNDMuMTI3LS4wNTYuMjY4LS4wOTguMzk1LS4xNC0uMDAyLS4wMDMtLjAwNi0uMDA0LS4wMDgtLjAwNmwuMDIyLS4wMDhhMi4xNjIgMi4xNjIgMCAwIDAtLjI2OC0uMjM4IDEuODI3IDEuODI3IDAgMCAwLS43MzEtLjI2OCAzLjI0OCAzLjI0OCAwIDAgMC0uODI5LS4wNDEgNC4zNyA0LjM3IDAgMCAwLS43OTkuMTE1Yy4yNDgtLjEwMi40OTctLjE5Ljc3LS4yNDIuMjc5LS4wNy41NzMtLjExMS44OC0uMTEyLjI2NSAwIC41NS4wMzYuODIuMTM1bC4wMDIuMDA0Yy4wMjguMDE0LjA0Mi4wMTUuMDcuMDMuMDcuMDI4LjE1NS4wNjkuMjI1LjExLjAxLjAwNi4wMTcuMDEzLjAyNi4wMThsLjAwMi4wMTJjLjE0LjA4NC4yNjguMTk2LjM5NC4zMjNsLjAxNC4wMTNjLjAwNCAwIC4wMDYgMCAuMDEtLjAwMmEyLjgyMSAyLjgyMSAwIDAgMCAyLjQwNy45NDRsLjI1NC0uMDRoLjA0MWwuNTU3LS4xMTRjMS44NjctLjQzNSAyLjE4NS0uNTA3IDMuMTM1LTEuMDM2LjQtLjMyMS41NjItLjU0OC42My0uNzYyLjA3LS4yMTcuMDU1LS40NTUuMDczLS43OTdsLS4wMDIuMDFjLS4wMDEtLjM3NC0uMjgyLS44LS42OTYtMS4yMi0uNDEtLjQxNy0uOTMyLS44MjQtMS4zNjYtMS4xOTYtLjUzLS4zNzQtLjc4NS0uNzE4LTEuMDMxLS45NzNhMS42NjkgMS42NjkgMCAwIDAtLjYzLS40MzRBMi43NzggMi43NzggMCAwIDAgMTIuOTQ3IDB6bTIuMzYyLjkzNGMuMTIuMTEzLjIzMS4yMjQuNDA1LjM0NmwuMDA4LjAwNC4wMDUuMDA2Yy40MjUuMzY1Ljk2My43OCAxLjQwMiAxLjIyNS40MzguNDQ2Ljc5NS45My43OTcgMS40NjV2LjAwNGwtLjAwMi4wMDZjLS4wMTcuMzE5LjAwOC41ODktLjA4OC44ODUtLjA5Ni4yOTctLjMxMS41ODgtLjc1NC45NGwtLjAxMi4wMS0uMDEyLjAwOGE5Ljc3MyA5Ljc3MyAwIDAgMS0uNTg0LjMwM2MxLjIzMi40ODUgMi40NjcgMS4wNzEgMy44MDggMi4xMTh2LS4wMDJjMS4yMS45MzcgMi4zNDUgMi4wNTcgMy40OSAzLjc0LS4xMDUtNS4yNS0zLjY0OS05LjY0Ny04LjQ2My0xMS4wNTh6TTguNTM0Ljk4YTExLjU3NiAxMS41NzYgMCAwIDAtMi4xNTUuODk3Yy0uMDcuMDM4LS4xNC4wOC0uMjA5LjEyYTExLjc2OCAxMS43NjggMCAwIDAtNS45NDIgMTAuMDJjLjAzMyAxLjg0My42ODMgMy4yMjEgMS43MDggNC4yMzIgMS4wNjEgMS4wNDggMi41MjggMS43MDMgNC4xMDkgMi4wMzQgMS41ODUuMzMzIDMuMjQ3LjQ0MiA0Ljc0My4zNjJhNi4yMzYgNi4yMzYgMCAwIDEtMS45Mi0uNjkyIDExLjE1IDExLjE1IDAgMCAxLS41NS0uMzIyIDEyLjQ3NSAxMi40NzUgMCAwIDEtLjQ1LS4zMzhsLS4yOTUtLjI1MmExLjY5NyAxLjY5NyAwIDAgMS0uMjI1LS4yMjUgNi43NzYgNi43NzYgMCAwIDEtMS4yMzctMS43MDJjLS4wMjgtLjA1Ni0uMDU2LS4xMjYtLjA4NC0uMTgyYTYuNDEyIDYuNDEyIDAgMCAxLS4zMTgtLjg1OGMtLjEwNC0uMjk0LS4zMTgtLjkzOC0uNDg5LTIuMDAzdi0uMDA2Yy0uMjk5LTIuMzQ3LS41MjUtNi41MzYgMS40NjQtOS40NjdsLjAwNC0uMDA2LjAwNC0uMDA2QTYuODczIDYuODczIDAgMCAxIDguNTM0Ljk4em00Ljc3NiAzLjg1M2MuMDU5LS4wMDEuMTIgMCAuMTgyLjAwNC40OTIuMDQzLjg3LjI4Mi44NTYuNTUtLjAyOC4yNTItLjQzNC40MzYtLjkyNi40MDgtLjQ5Mi0uMDQyLS44NzItLjI4Mi0uODU4LS41NS4wMTItLjIzMy4zMzYtLjQwMS43NDYtLjQxMnptMi42OTkgMS40OTFjLS4xNjQuMDYxLS40NTEuMTQyLS42NTcuMiAxLjgzNSAxLjA5NCAzLjEwNiAzLjA0NSAzLjIxNSA1LjMxNWwuMDA0LjA2OGMuMDAzLjA3Ny4wMDYuMTUzLjAwNy4yMzN2LjA0YzAgLjAzNy0uMDA1LjA3Mi0uMDA2LjEwOC4xMDEgMi4zNjYtLjMxIDMuNTYyLTEuMjkxIDUuNjJ2LjAwMmMtLjk5IDIuMDkyLTMuMjM3IDQuNjMtNS4wMTIgNi4wODkgNi4yNTUtLjE0IDExLjI5My01LjE0NSAxMS40OTQtMTEuMzg0LTEuMjItMS45LTIuNDA4LTMuMDg2LTMuNjk2LTQuMDg0LTEuNDMtMS4xMTctMi43MjUtMS43LTQuMDU4LTIuMjA3em0yLjEwNCA4LjI1NmMtLjA0NS4xMTgtLjA4Ny4yMzgtLjEzOC4zNTItLjAyOS4wNTYtLjA1Ni4xMjYtLjA4NC4xODJhNi41MzcgNi41MzcgMCAwIDEtMS40NjIgMS45MjdsLS4yOTUuMjUyYy0uMTQuMTEyLS4yOTUuMjI1LS40NS4zMzhhNS4xMyA1LjEzIDAgMCAxLS41NDkuMzIyYy0uMTgzLjEtLjM3NS4xODUtLjU2OC4yNjh2LjAwMmwtLjAxNi4wMDZhNi41NTUgNi41NTUgMCAwIDEtLjQxMi4xNTRjLTIuMDEzLjc0Mi01LjIuODY3LTguMTY2LjI0NC0xLjYzLS4zNDEtMy4xNTctMS4wMi00LjI4Mi0yLjEzYTUuOTQxIDUuOTQxIDAgMCAxLTEuMTY0LTEuNjI1QzEuNzAzIDIwLjAwOSA2LjIzMiAyMy44NTkgMTEuNjk0IDI0YzEuNzYtMS4zNSA0LjI1Ni00LjA5NiA1LjI3LTYuMjQxdi0uMDAyYy41OTgtMS4yNTMuOTctMi4xNDYgMS4xNS0zLjE3OHoiLz48L3N2Zz4=" alt=""><span>PyPy<small>7 merged PRs</small></span></a>
+</div>
+<button class="motion" type="button" hidden aria-label="Pause rotation"></button>
+</div>
+</div>
+<section id="punjabi" aria-labelledby="pa-title">
+<div class="translation">
+<div class="language">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9InB5dGhvbi1vcmlnaW5hbC1hIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjcwLjI1MiIgeTE9IjEyMzcuNDc2IiB4Mj0iMTcwLjY1OSIgeTI9IjExNTEuMDg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC41NjMgMCAwIC0uNTY4IC0yOS4yMTUgNzA3LjgxNykiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVBOUZENCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMwNjk5OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyMDkuNDc0IiB5MT0iMTA5OC44MTEiIHgyPSIxNzMuNjIiIHkyPSIxMTQ5LjUzNyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguNTYzIDAgMCAtLjU2OCAtMjkuMjE1IDcwNy44MTcpIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkQ0M0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU4NzMiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjcHl0aG9uLW9yaWdpbmFsLWEpIiBkPSJNNjMuMzkxIDEuOTg4Yy00LjIyMi4wMi04LjI1Mi4zNzktMTEuOCAxLjAwNy0xMC40NSAxLjg0Ni0xMi4zNDYgNS43MS0xMi4zNDYgMTIuODM3djkuNDExaDI0LjY5M3YzLjEzN0gyOS45NzdjLTcuMTc2IDAtMTMuNDYgNC4zMTMtMTUuNDI2IDEyLjUyMS0yLjI2OCA5LjQwNS0yLjM2OCAxNS4yNzUgMCAyNS4wOTYgMS43NTUgNy4zMTEgNS45NDcgMTIuNTE5IDEzLjEyNCAxMi41MTloOC40OTFWNjcuMjM0YzAtOC4xNTEgNy4wNTEtMTUuMzQgMTUuNDI2LTE1LjM0aDI0LjY2NWM2Ljg2NiAwIDEyLjM0Ni01LjY1NCAxMi4zNDYtMTIuNTQ4VjE1LjgzM2MwLTYuNjkzLTUuNjQ2LTExLjcyLTEyLjM0Ni0xMi44MzctNC4yNDQtLjcwNi04LjY0NS0xLjAyNy0xMi44NjYtMS4wMDh6TTUwLjAzNyA5LjU1N2MyLjU1IDAgNC42MzQgMi4xMTcgNC42MzQgNC43MjEgMCAyLjU5My0yLjA4MyA0LjY5LTQuNjM0IDQuNjktMi41NiAwLTQuNjMzLTIuMDk3LTQuNjMzLTQuNjktLjAwMS0yLjYwNCAyLjA3My00LjcyMSA0LjYzMy00LjcyMXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHBhdGggZmlsbD0idXJsKCNweXRob24tb3JpZ2luYWwtYikiIGQ9Ik05MS42ODIgMjguMzh2MTAuOTY2YzAgOC41LTcuMjA4IDE1LjY1NS0xNS40MjYgMTUuNjU1SDUxLjU5MWMtNi43NTYgMC0xMi4zNDYgNS43ODMtMTIuMzQ2IDEyLjU0OXYyMy41MTVjMCA2LjY5MSA1LjgxOCAxMC42MjggMTIuMzQ2IDEyLjU0NyA3LjgxNiAyLjI5NyAxNS4zMTIgMi43MTMgMjQuNjY1IDAgNi4yMTYtMS44MDEgMTIuMzQ2LTUuNDIzIDEyLjM0Ni0xMi41NDd2LTkuNDEySDYzLjkzOHYtMy4xMzhoMzcuMDEyYzcuMTc2IDAgOS44NTItNS4wMDUgMTIuMzQ4LTEyLjUxOSAyLjU3OC03LjczNSAyLjQ2Ny0xNS4xNzQgMC0yNS4wOTYtMS43NzQtNy4xNDUtNS4xNjEtMTIuNTIxLTEyLjM0OC0xMi41MjFoLTkuMjY4ek03Ny44MDkgODcuOTI3YzIuNTYxIDAgNC42MzQgMi4wOTcgNC42MzQgNC42OTIgMCAyLjYwMi0yLjA3NCA0LjcxOS00LjYzNCA0LjcxOS0yLjU1IDAtNC42MzMtMi4xMTctNC42MzMtNC43MTkgMC0yLjU5NSAyLjA4My00LjY5MiA0LjYzMy00LjY5MnoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHJhZGlhbEdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYyIgY3g9IjE4MjUuNjc4IiBjeT0iNDQ0LjQ1IiByPSIyNi43NDMiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtLjI0IC0xLjA1NSAwIDUzMi45NzkgNTU3LjU3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNCOEI4QjgiIHN0b3Atb3BhY2l0eT0iLjQ5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdGN0Y3RiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cGF0aCBvcGFjaXR5PSIuNDQ0IiBmaWxsPSJ1cmwoI3B5dGhvbi1vcmlnaW5hbC1jKSIgZD0iTTk3LjMwOSAxMTkuNTk3YzAgMy41NDMtMTQuODE2IDYuNDE2LTMzLjA5MSA2LjQxNi0xOC4yNzYgMC0zMy4wOTItMi44NzMtMzMuMDkyLTYuNDE2IDAtMy41NDQgMTQuODE1LTYuNDE3IDMzLjA5Mi02LjQxNyAxOC4yNzUgMCAzMy4wOTEgMi44NzIgMzMuMDkxIDYuNDE3eiIvPjwvc3ZnPgo=" width="40" height="40" alt="">
+<div lang="pa-Guru">ਪੰਜਾਬੀ</div>
+<small>Python documentation</small>
+</div>
+<div class="role">
+<div class="eyebrow">Open source leadership</div>
+<h2 id="pa-title">Punjabi Translation Coordinator</h2>
+<p>I’m one of three coordinators for Python’s Punjabi documentation. I help new translators get started and work with reviewers to keep technical terms consistent across the tutorials and reference guides.</p>
+<div class="resources"><a href="https://docs.python.org/pa/">Read the Punjabi docs ↗</a><a href="https://github.com/python/python-docs-pa/blob/3.15/README.en.md#coordinators">Meet the team ↗</a></div>
+</div>
+</div>
+</section>
+<section id="work">
+<div class="heading"><h2>Open source</h2><a class="count" href="https://github.com/search?q=author%3ABHUVANSH855+is%3Apr+is%3Amerged+org%3Apython+org%3Anumpy+org%3Aangular+org%3AAzureCosmosDB+org%3Aossf+org%3Apypi+org%3Amdn+org%3Apypy"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 8v8M7 8q2 9 8 9"/></svg><span id="merged-total">156 merged PRs</span> <svg><use href="#arrow"/></svg></a></div>
+<a class="row" href="https://github.com/python/cpython/pull/156205"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9InB5dGhvbi1vcmlnaW5hbC1hIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjcwLjI1MiIgeTE9IjEyMzcuNDc2IiB4Mj0iMTcwLjY1OSIgeTI9IjExNTEuMDg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC41NjMgMCAwIC0uNTY4IC0yOS4yMTUgNzA3LjgxNykiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVBOUZENCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMwNjk5OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyMDkuNDc0IiB5MT0iMTA5OC44MTEiIHgyPSIxNzMuNjIiIHkyPSIxMTQ5LjUzNyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguNTYzIDAgMCAtLjU2OCAtMjkuMjE1IDcwNy44MTcpIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkQ0M0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU4NzMiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjcHl0aG9uLW9yaWdpbmFsLWEpIiBkPSJNNjMuMzkxIDEuOTg4Yy00LjIyMi4wMi04LjI1Mi4zNzktMTEuOCAxLjAwNy0xMC40NSAxLjg0Ni0xMi4zNDYgNS43MS0xMi4zNDYgMTIuODM3djkuNDExaDI0LjY5M3YzLjEzN0gyOS45NzdjLTcuMTc2IDAtMTMuNDYgNC4zMTMtMTUuNDI2IDEyLjUyMS0yLjI2OCA5LjQwNS0yLjM2OCAxNS4yNzUgMCAyNS4wOTYgMS43NTUgNy4zMTEgNS45NDcgMTIuNTE5IDEzLjEyNCAxMi41MTloOC40OTFWNjcuMjM0YzAtOC4xNTEgNy4wNTEtMTUuMzQgMTUuNDI2LTE1LjM0aDI0LjY2NWM2Ljg2NiAwIDEyLjM0Ni01LjY1NCAxMi4zNDYtMTIuNTQ4VjE1LjgzM2MwLTYuNjkzLTUuNjQ2LTExLjcyLTEyLjM0Ni0xMi44MzctNC4yNDQtLjcwNi04LjY0NS0xLjAyNy0xMi44NjYtMS4wMDh6TTUwLjAzNyA5LjU1N2MyLjU1IDAgNC42MzQgMi4xMTcgNC42MzQgNC43MjEgMCAyLjU5My0yLjA4MyA0LjY5LTQuNjM0IDQuNjktMi41NiAwLTQuNjMzLTIuMDk3LTQuNjMzLTQuNjktLjAwMS0yLjYwNCAyLjA3My00LjcyMSA0LjYzMy00LjcyMXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHBhdGggZmlsbD0idXJsKCNweXRob24tb3JpZ2luYWwtYikiIGQ9Ik05MS42ODIgMjguMzh2MTAuOTY2YzAgOC41LTcuMjA4IDE1LjY1NS0xNS40MjYgMTUuNjU1SDUxLjU5MWMtNi43NTYgMC0xMi4zNDYgNS43ODMtMTIuMzQ2IDEyLjU0OXYyMy41MTVjMCA2LjY5MSA1LjgxOCAxMC42MjggMTIuMzQ2IDEyLjU0NyA3LjgxNiAyLjI5NyAxNS4zMTIgMi43MTMgMjQuNjY1IDAgNi4yMTYtMS44MDEgMTIuMzQ2LTUuNDIzIDEyLjM0Ni0xMi41NDd2LTkuNDEySDYzLjkzOHYtMy4xMzhoMzcuMDEyYzcuMTc2IDAgOS44NTItNS4wMDUgMTIuMzQ4LTEyLjUxOSAyLjU3OC03LjczNSAyLjQ2Ny0xNS4xNzQgMC0yNS4wOTYtMS43NzQtNy4xNDUtNS4xNjEtMTIuNTIxLTEyLjM0OC0xMi41MjFoLTkuMjY4ek03Ny44MDkgODcuOTI3YzIuNTYxIDAgNC42MzQgMi4wOTcgNC42MzQgNC42OTIgMCAyLjYwMi0yLjA3NCA0LjcxOS00LjYzNCA0LjcxOS0yLjU1IDAtNC42MzMtMi4xMTctNC42MzMtNC43MTkgMC0yLjU5NSAyLjA4My00LjY5MiA0LjYzMy00LjY5MnoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHJhZGlhbEdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYyIgY3g9IjE4MjUuNjc4IiBjeT0iNDQ0LjQ1IiByPSIyNi43NDMiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtLjI0IC0xLjA1NSAwIDUzMi45NzkgNTU3LjU3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNCOEI4QjgiIHN0b3Atb3BhY2l0eT0iLjQ5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdGN0Y3RiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cGF0aCBvcGFjaXR5PSIuNDQ0IiBmaWxsPSJ1cmwoI3B5dGhvbi1vcmlnaW5hbC1jKSIgZD0iTTk3LjMwOSAxMTkuNTk3YzAgMy41NDMtMTQuODE2IDYuNDE2LTMzLjA5MSA2LjQxNi0xOC4yNzYgMC0zMy4wOTItMi44NzMtMzMuMDkyLTYuNDE2IDAtMy41NDQgMTQuODE1LTYuNDE3IDMzLjA5Mi02LjQxNyAxOC4yNzUgMCAzMy4wOTEgMi44NzIgMzMuMDkxIDYuNDE3eiIvPjwvc3ZnPgo=" alt=""><div><h3>CPython</h3><small>Python runtime</small></div><p>Added a recursion guard so deeply nested exception tuples raise a Python error instead of crashing the interpreter.</p><code>#156205 ↗</code></a>
+<a class="row" href="https://github.com/pypy/pypy/pull/5970"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZkMjY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UHlQeTwvdGl0bGU+PHBhdGggZD0iTTEyLjk0NyAwYy0uMDk5IDAtLjIuMDA1LS4zLjAxNmEyLjcwNiAyLjcwNiAwIDAgMC0xLjI3LjQ0N2MtLjE2NC4wMDktLjMyNC4wMzgtLjQ4OC4wNTMtMS43OC4yNzktMy4wMzcgMS4xOTctMy45MiAyLjI4Ni0xLjcwMiAyLjUxNS0xLjcxMSA2LjA5Mi0xLjQ4MSA4LjQ3MWE2LjU1IDYuNTUgMCAwIDEgMS44Ni0zLjc2NWMuMDY5LS4wNjkuMTUtLjEzNi4yMi0uMjE3bC4wMzQtLjAzNGMuMDktLjA3OC4xOC0uMTU0LjI3Mi0uMjI4YTguODcgOC44NyAwIDAgMSAuNDE2LS4zMDljLjAyOC0uMDE0LjA1Ni0uMDI3LjA4NC0uMDU1bC40MzYtLjI3My4wMy0uMDE2LjA2OC0uMDM1YTQuOTkgNC45OSAwIDAgMSAuNDc4LS4yMjVjLjAyOS0uMDE0LjA3LS4wMjkuMDk4LS4wNDMuMTI3LS4wNTYuMjY4LS4wOTguMzk1LS4xNC0uMDAyLS4wMDMtLjAwNi0uMDA0LS4wMDgtLjAwNmwuMDIyLS4wMDhhMi4xNjIgMi4xNjIgMCAwIDAtLjI2OC0uMjM4IDEuODI3IDEuODI3IDAgMCAwLS43MzEtLjI2OCAzLjI0OCAzLjI0OCAwIDAgMC0uODI5LS4wNDEgNC4zNyA0LjM3IDAgMCAwLS43OTkuMTE1Yy4yNDgtLjEwMi40OTctLjE5Ljc3LS4yNDIuMjc5LS4wNy41NzMtLjExMS44OC0uMTEyLjI2NSAwIC41NS4wMzYuODIuMTM1bC4wMDIuMDA0Yy4wMjguMDE0LjA0Mi4wMTUuMDcuMDMuMDcuMDI4LjE1NS4wNjkuMjI1LjExLjAxLjAwNi4wMTcuMDEzLjAyNi4wMThsLjAwMi4wMTJjLjE0LjA4NC4yNjguMTk2LjM5NC4zMjNsLjAxNC4wMTNjLjAwNCAwIC4wMDYgMCAuMDEtLjAwMmEyLjgyMSAyLjgyMSAwIDAgMCAyLjQwNy45NDRsLjI1NC0uMDRoLjA0MWwuNTU3LS4xMTRjMS44NjctLjQzNSAyLjE4NS0uNTA3IDMuMTM1LTEuMDM2LjQtLjMyMS41NjItLjU0OC42My0uNzYyLjA3LS4yMTcuMDU1LS40NTUuMDczLS43OTdsLS4wMDIuMDFjLS4wMDEtLjM3NC0uMjgyLS44LS42OTYtMS4yMi0uNDEtLjQxNy0uOTMyLS44MjQtMS4zNjYtMS4xOTYtLjUzLS4zNzQtLjc4NS0uNzE4LTEuMDMxLS45NzNhMS42NjkgMS42NjkgMCAwIDAtLjYzLS40MzRBMi43NzggMi43NzggMCAwIDAgMTIuOTQ3IDB6bTIuMzYyLjkzNGMuMTIuMTEzLjIzMS4yMjQuNDA1LjM0NmwuMDA4LjAwNC4wMDUuMDA2Yy40MjUuMzY1Ljk2My43OCAxLjQwMiAxLjIyNS40MzguNDQ2Ljc5NS45My43OTcgMS40NjV2LjAwNGwtLjAwMi4wMDZjLS4wMTcuMzE5LjAwOC41ODktLjA4OC44ODUtLjA5Ni4yOTctLjMxMS41ODgtLjc1NC45NGwtLjAxMi4wMS0uMDEyLjAwOGE5Ljc3MyA5Ljc3MyAwIDAgMS0uNTg0LjMwM2MxLjIzMi40ODUgMi40NjcgMS4wNzEgMy44MDggMi4xMTh2LS4wMDJjMS4yMS45MzcgMi4zNDUgMi4wNTcgMy40OSAzLjc0LS4xMDUtNS4yNS0zLjY0OS05LjY0Ny04LjQ2My0xMS4wNTh6TTguNTM0Ljk4YTExLjU3NiAxMS41NzYgMCAwIDAtMi4xNTUuODk3Yy0uMDcuMDM4LS4xNC4wOC0uMjA5LjEyYTExLjc2OCAxMS43NjggMCAwIDAtNS45NDIgMTAuMDJjLjAzMyAxLjg0My42ODMgMy4yMjEgMS43MDggNC4yMzIgMS4wNjEgMS4wNDggMi41MjggMS43MDMgNC4xMDkgMi4wMzQgMS41ODUuMzMzIDMuMjQ3LjQ0MiA0Ljc0My4zNjJhNi4yMzYgNi4yMzYgMCAwIDEtMS45Mi0uNjkyIDExLjE1IDExLjE1IDAgMCAxLS41NS0uMzIyIDEyLjQ3NSAxMi40NzUgMCAwIDEtLjQ1LS4zMzhsLS4yOTUtLjI1MmExLjY5NyAxLjY5NyAwIDAgMS0uMjI1LS4yMjUgNi43NzYgNi43NzYgMCAwIDEtMS4yMzctMS43MDJjLS4wMjgtLjA1Ni0uMDU2LS4xMjYtLjA4NC0uMTgyYTYuNDEyIDYuNDEyIDAgMCAxLS4zMTgtLjg1OGMtLjEwNC0uMjk0LS4zMTgtLjkzOC0uNDg5LTIuMDAzdi0uMDA2Yy0uMjk5LTIuMzQ3LS41MjUtNi41MzYgMS40NjQtOS40NjdsLjAwNC0uMDA2LjAwNC0uMDA2QTYuODczIDYuODczIDAgMCAxIDguNTM0Ljk4em00Ljc3NiAzLjg1M2MuMDU5LS4wMDEuMTIgMCAuMTgyLjAwNC40OTIuMDQzLjg3LjI4Mi44NTYuNTUtLjAyOC4yNTItLjQzNC40MzYtLjkyNi40MDgtLjQ5Mi0uMDQyLS44NzItLjI4Mi0uODU4LS41NS4wMTItLjIzMy4zMzYtLjQwMS43NDYtLjQxMnptMi42OTkgMS40OTFjLS4xNjQuMDYxLS40NTEuMTQyLS42NTcuMiAxLjgzNSAxLjA5NCAzLjEwNiAzLjA0NSAzLjIxNSA1LjMxNWwuMDA0LjA2OGMuMDAzLjA3Ny4wMDYuMTUzLjAwNy4yMzN2LjA0YzAgLjAzNy0uMDA1LjA3Mi0uMDA2LjEwOC4xMDEgMi4zNjYtLjMxIDMuNTYyLTEuMjkxIDUuNjJ2LjAwMmMtLjk5IDIuMDkyLTMuMjM3IDQuNjMtNS4wMTIgNi4wODkgNi4yNTUtLjE0IDExLjI5My01LjE0NSAxMS40OTQtMTEuMzg0LTEuMjItMS45LTIuNDA4LTMuMDg2LTMuNjk2LTQuMDg0LTEuNDMtMS4xMTctMi43MjUtMS43LTQuMDU4LTIuMjA3em0yLjEwNCA4LjI1NmMtLjA0NS4xMTgtLjA4Ny4yMzgtLjEzOC4zNTItLjAyOS4wNTYtLjA1Ni4xMjYtLjA4NC4xODJhNi41MzcgNi41MzcgMCAwIDEtMS40NjIgMS45MjdsLS4yOTUuMjUyYy0uMTQuMTEyLS4yOTUuMjI1LS40NS4zMzhhNS4xMyA1LjEzIDAgMCAxLS41NDkuMzIyYy0uMTgzLjEtLjM3NS4xODUtLjU2OC4yNjh2LjAwMmwtLjAxNi4wMDZhNi41NTUgNi41NTUgMCAwIDEtLjQxMi4xNTRjLTIuMDEzLjc0Mi01LjIuODY3LTguMTY2LjI0NC0xLjYzLS4zNDEtMy4xNTctMS4wMi00LjI4Mi0yLjEzYTUuOTQxIDUuOTQxIDAgMCAxLTEuMTY0LTEuNjI1QzEuNzAzIDIwLjAwOSA2LjIzMiAyMy44NTkgMTEuNjk0IDI0YzEuNzYtMS4zNSA0LjI1Ni00LjA5NiA1LjI3LTYuMjQxdi0uMDAyYy41OTgtMS4yNTMuOTctMi4xNDYgMS4xNS0zLjE3OHoiLz48L3N2Zz4=" alt=""><div><h3>PyPy</h3><small>Memory management</small></div><p>Released LZMA decoder memory at the end of each stream. In a 20,000-run test, final memory use fell from 825 MiB to 68 MiB.</p><code>#5970 ↗</code></a>
+<a class="row" href="https://github.com/ossf/cve-bin-tool/pull/6930"><img class="logo" src="data:image/png;base64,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" alt=""><div><h3>OpenSSF</h3><small>CVE Binary Tool</small></div><p>Added support for Bun, Gradle and NuGet dependency files, then added version detection for Java JARs.</p><code>#6930 ↗</code></a>
+<a class="row" href="https://github.com/numpy/numpy/pull/32620"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjNERBQkNGIiBkPSJtNTUuMDEyIDI2LjAwNi0yMS4zOC0xMC43ODlMMTAuMTU0IDI2LjkzbDIxLjk2OSAxMS4wMjdabTkuODA4IDQuOTUxTDg3LjI0MSA0Mi4yOCA2My45ODIgNTMuOTU1bC0yMi0xMS4wNDNabTI5Ljk0OC0xNS41ODEgMjMuMDM3IDExLjU1Mkw5Ny4yIDM3LjI3MiA3NC43MzUgMjUuOTM4Wk04NC44NTMgMTAuNCA2NC4xMTMgMCA0My41OTggMTAuMjQgNjQuOTcgMjEuMDE0Wk02OC42NCA5OS43MDJWMTI4bDI1LjEyMi0xMi41MzctLjAyMy0yOC4zMVpNOTMuNzI3IDc3LjI3bC0uMDI4LTI4LjAxMi0yNS4wNiAxMi40NThWODkuNzRabTMwLjE1OC01LjI0NnYyOC40MWwtMjEuNDMgMTAuNjktLjAxNy0yOC4yNzl6bTAtOS45MzVWMzQuMjVsLTIxLjQ3IDEwLjY3My4wMTYgMjguMDY4eiIvPjxwYXRoIGZpbGw9IiM0Yzc1Y2YiIGQ9Im01OS43NyA2MS43MTYtMTYuOTE4LTguNTEyVjg5Ljk3cy0yMC43LTQ0LjAzMy0yMi42MTItNDcuOTljLS4yNDYtLjUxMy0xLjI2My0xLjA3LTEuNTIyLTEuMjA5LTMuNzMxLTEuOTQ3LTE0LjYwMy03LjQ1LTE0LjYwMy03LjQ1djY0Ljk3N2wxNS4wNCA4LjA2M1Y3Mi4zODJzMjAuNDc4IDM5LjM0NiAyMC42ODkgMzkuNzhjLjIxNC40MjkgMi4yNTcgNC41NyA0LjQ1OSA2LjAyOCAyLjkyIDEuOTM5IDE1LjQ1OCA5LjQ3NyAxNS40NTggOS40Nzd6IiAvPjwvc3ZnPgo=" alt=""><div><h3>NumPy</h3><small>C runtime</small></div><p>Fixed a crash in seterr() by checking argument types before comparing values.</p><code>#32620 ↗</code></a>
+<a class="row" href="https://github.com/mdn/content/pull/46632"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjOTJjOGZmIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+TUROIFdlYiBEb2NzPC90aXRsZT48cGF0aCBkPSJtMjEuNTM4IDEuMS02Ljc0NSAyMS44aC0yLjc3TDE4Ljc3IDEuMVpNMjQgMS4xdjIxLjhoLTIuNDYyVjEuMVptLTEyIDB2MjEuOEg5LjUzOFYxLjFabS0yLjQ2MiAwTDIuNzcgMjIuOUgwTDYuNzQ2IDEuMVoiLz48L3N2Zz4=" alt=""><div><h3>MDN Web Docs</h3><small>Web platform</small></div><p>Linked shared attribute definitions across 63 SVG element pages.</p><code>#46632 ↗</code></a>
+<a class="row" href="https://github.com/angular/angular/pull/69436"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIxNC43MDQiIHgyPSIxMTAuOTg1IiB5MT0iNDYuMjciIHkyPSI5Mi4wMjQiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCAxMzApIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTQwMDM1Ii8+PHN0b3Agb2Zmc2V0PSIuMjQiIHN0b3AtY29sb3I9IiNmNjBhNDgiLz48c3RvcCBvZmZzZXQ9Ii4zNTIiIHN0b3AtY29sb3I9IiNmMjA3NTUiLz48c3RvcCBvZmZzZXQ9Ii40OTQiIHN0b3AtY29sb3I9IiNkYzA4N2QiLz48c3RvcCBvZmZzZXQ9Ii43NDUiIHN0b3AtY29sb3I9IiM5NzE3ZTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YzAwZjUiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Im0xMjQuNSAyMS4zLTQuNCA2OC42TDc4LjMgMGw0Ni4yIDIxLjN6bS0yOSA4OC43TDY0IDEyOGwtMzEuNS0xOCA2LjQtMTUuNWg1MC4zbDYuMyAxNS41ek02NCAzNC4xbDE2LjUgNDAuMmgtMzNMNjQgMzQuMXpNNy45IDg5LjkgMy41IDIxLjMgNDkuNyAwIDcuOSA4OS45eiIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjI4LjczMyIgeDI9IjkxLjc0MiIgeTE9IjExNy4wNzEiIHkyPSI0NS4xOTUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCAxMzApIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYzMWQ5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY1YmUxIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Im0xMjQuNSAyMS4zLTQuNCA2OC42TDc4LjMgMGw0Ni4yIDIxLjN6bS0yOSA4OC43TDY0IDEyOGwtMzEuNS0xOCA2LjQtMTUuNWg1MC4zbDYuMyAxNS41ek02NCAzNC4xbDE2LjUgNDAuMmgtMzNMNjQgMzQuMXpNNy45IDg5LjkgMy41IDIxLjMgNDkuNyAwIDcuOSA4OS45eiIvPjwvc3ZnPgo=" alt=""><div><h3>Angular</h3><small>Forms</small></div><p>Fixed a timing issue that could write stale values back to form controls during debounce.</p><code>#69436 ↗</code></a>
+</section>
+<section id="projects">
+<h2>Projects</h2>
+<div class="cards">
+<a href="https://github.com/BHUVANSH855/PyRift"><small>Python · AST · GitHub Actions</small><h3>PyRift <svg><use href="#arrow"/></svg></h3><p>I built a dependency-free checker with 144 rules to catch code that behaves differently across Python versions or interpreters.</p></a>
+<a href="https://github.com/AnthropicBots/hiero-bot-py"><small>FastAPI · SQLAlchemy · PostgreSQL</small><h3>Hydra Maintainer <svg><use href="#arrow"/></svg></h3><p>I maintain a GitHub app that suggests reviewers and automates triage. I fixed webhook races and made repeated billing events safe to process.</p></a>
+<a href="https://github.com/AnthropicBots/IssueScout"><small>Python · React · TypeScript</small><h3>IssueScout <svg><use href="#arrow"/></svg></h3><p>Helps maintainers decide which issues to revisit by showing the comments, commits and timeline events behind each ranking.</p></a>
+<a href="https://github.com/BHUVANSH855/ai-attendance-insights-snowflake"><small>scikit-learn · Snowflake · Streamlit</small><h3>Attendance Risk Insights <svg><use href="#arrow"/></svg></h3><p>A Random Forest flags students at risk of falling below attendance requirements. Snowflake Cortex drafts a follow-up plan for each mentor.</p></a>
+</div>
+<article class="toolkits" id="toolkits">
+<div><small>RPython · tree-sitter · Claude Code</small>
+<h3>PyPy Review Toolkit</h3>
+<p>I built 11 scanners to review the PyPy interpreter and JIT. I reproduced 12 findings and filed 8 issues upstream.</p>
+<div class="resources"><a href="https://github.com/ReviewToolkits/pypy-review-toolkit">View toolkit ↗</a><a href="https://github.com/ReviewToolkits/pypy-review-findings">Read findings ↗</a></div>
+</div>
+<details><summary>6 more review toolkits</summary>
+<a href="https://github.com/ReviewToolkits/cpython-review-toolkit">CPython C code ↗</a>
+<a href="https://github.com/ReviewToolkits/cext-review-toolkit">C extensions ↗</a>
+<a href="https://github.com/ReviewToolkits/ft-review-toolkit">Free-threaded Python ↗</a>
+<a href="https://github.com/ReviewToolkits/rustpy-review-toolkit">RustPython ↗</a>
+<a href="https://github.com/ReviewToolkits/cpython-security-toolkit">CPython security ↗</a>
+<a href="https://github.com/ReviewToolkits/code-review-toolkit">General code review ↗</a>
+</details>
+</article>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<dl class="skill-grid">
+<div><dt>Languages</dt><dd>Python, C, C++, JavaScript, TypeScript, SQL</dd></div>
+<div><dt>Python internals</dt><dd>CPython, RPython, AST analysis, tree-sitter</dd></div>
+<div><dt>Backend &amp; web</dt><dd>FastAPI, Flask, REST APIs, React, Streamlit</dd></div>
+<div><dt>Databases</dt><dd>MySQL, SQLite, Snowflake, Cosmos DB</dd></div>
+<div><dt>Machine learning &amp; data</dt><dd>scikit-learn, NumPy, pandas, Matplotlib</dd></div>
+<div><dt>Testing &amp; development tools</dt><dd>pytest, GitHub Actions, Docker, Git, Linux</dd></div>
+</dl>
+</section>
+<section id="certificates">
+<h2>Certificates</h2>
+<div class="certs">
+<a href="images/certificates/ECWoC'26.jpeg" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Elite Coders Winter of Code</strong><p>Rank 20 of 5,000+ contributors · 2026</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/OSCG'26.jpeg" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Open Source Connect Global</strong><p>Contributor · 2026</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/HACKERRANK.pdf" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Software Engineer Intern</strong><p>HackerRank · 2025</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/DELOITTE.pdf" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Technology Job Simulation</strong><p>Deloitte via Forage · 2025</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/PYTHON_DATA_ANALYTICS.pdf" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Python Data Analytics</strong><p>Meta · 2025</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/USING_DATABSE_WITH_PYTHON.pdf" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Using Databases with Python</strong><p>University of Michigan · 2025</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/CU.png" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Advanced Gen AI &amp; Prompt Engineering</strong><p>Chandigarh University · 2025</p></div><svg><use href="#arrow"/></svg></a>
+<a href="images/certificates/PYTHON_FOR_DATA_SCIENCE.pdf" target="_blank" rel="noopener"><svg class="seal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l1.7 1.8 3.5-3.7"/></svg><div><strong>Python for Data Science, AI &amp; Development</strong><p>IBM · 2024</p></div><svg><use href="#arrow"/></svg></a>
+</div>
+</section>
+<section id="about"><h2>About me</h2>
+<div><p>I’m a third-year computer science and engineering student at Chandigarh University, graduating in 2028. I work mostly in Python and C, from interpreter internals to backend APIs.</p>
+</div>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+<div class="foot-main">
+<div class="invite">
+<h2>Get in touch<span>.</span></h2>
+<p>I’m available for internships, full-time roles, and contract work.</p>
+<div class="mail"><a href="mailto:bhuvanshkataria@gmail.com">bhuvanshkataria@gmail.com</a>
+<button class="copy" hidden aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg></button></div>
+<output aria-live="polite"></output>
+<div class="booking">
+<a href="https://calendar.app.google/NMmtPqc5w9MUjEbu8" target="_blank" rel="noopener"><svg><use href="#calendar"/></svg>Let’s have a quick talk <svg><use href="#arrow"/></svg></a>
+<p>Choose a date in Google Calendar. Check the time zone shown there before booking. Your confirmation includes a Google Meet link.</p>
+</div>
+</div>
+<div class="foot-links"><h3>Explore</h3><a href="#work">Open source</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#about">About</a></div>
+<div class="foot-links"><h3>Connect</h3>
+<a href="https://discord.com/users/1442638897917202515">Discord ↗</a>
+<a href="https://github.com/BHUVANSH855">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/bhuvansh-kataria-041572322/">LinkedIn ↗</a>
+<a href="https://x.com/Bhuvansh__00">Twitter ↗</a>
+</div>
+</div>
+<div class="baseline"><div>© Bhuvansh Kataria · Chandigarh, India</div><a href="#top">Back to top ↑</a></div>
+</div></footer>
+</body></html>
